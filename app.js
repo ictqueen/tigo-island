@@ -466,8 +466,47 @@ function renderTrace(q,box){
   canvas.addEventListener("pointerup",()=>{ drawing=false; });
   const done=document.createElement("button"); done.className="big-btn"; done.textContent="✅ I traced it!";
   done.addEventListener("click",()=>{
-    if(distance<350){ $("#tigoSay").textContent="🐯 "+(EXPLAIN[q._slot.skill.id]||"Trace a little more!"); beep(false); return; }
-    done.disabled=true; completeActivity(q,strokes<=6);
+    /* Shape check: compare drawn pixels with the guide letter mask.
+       Coverage = how much of the letter was traced over.
+       Precision = how much of the drawing stayed on the letter. */
+    const mask=document.createElement("canvas"); mask.width=canvas.width; mask.height=canvas.height;
+    const mctx=mask.getContext("2d");
+    mctx.font="900 230px Arial, sans-serif"; mctx.textAlign="center"; mctx.textBaseline="middle";
+    mctx.fillText(q.char,canvas.width/2,canvas.height/2+8);
+    const md=mctx.getImageData(0,0,canvas.width,canvas.height).data;
+    const dd=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    const step=4, R=8;
+    let guideTotal=0,guideHit=0,drawnTotal=0,drawnOn=0;
+    const isGuide=(x,y)=>x>=0&&y>=0&&x<canvas.width&&y<canvas.height&&md[(y*canvas.width+x)*4+3]>40;
+    for(let y=0;y<canvas.height;y+=step) for(let x=0;x<canvas.width;x+=step){
+      const drawn=dd[(y*canvas.width+x)*4+3]>40;
+      let near=false;
+      for(let dy=-R;dy<=R&&!near;dy+=4) for(let dx=-R;dx<=R;dx+=4) if(isGuide(x+dx,y+dy)){ near=true; break; }
+      if(isGuide(x,y)){ guideTotal++; if(drawn||near&&drawn) guideHit++; }
+      if(drawn){ drawnTotal++; if(near) drawnOn++; }
+    }
+    /* coverage with tolerance: guide point counts if drawing within R */
+    guideHit=0;
+    for(let y=0;y<canvas.height;y+=step) for(let x=0;x<canvas.width;x+=step){
+      if(!isGuide(x,y)) continue;
+      let hit=false;
+      for(let dy=-R;dy<=R&&!hit;dy+=4) for(let dx=-R;dx<=R;dx+=4){
+        const nx=x+dx,ny=y+dy;
+        if(nx>=0&&ny>=0&&nx<canvas.width&&ny<canvas.height&&dd[(ny*canvas.width+nx)*4+3]>40){ hit=true; break; }
+      }
+      if(hit) guideHit++;
+    }
+    const coverage=guideTotal?guideHit/guideTotal:0;
+    const precision=drawnTotal?drawnOn/drawnTotal:0;
+    if(distance<350||coverage<0.55||precision<0.55){
+      beep(false);
+      $("#feedback").textContent=q.lang==="bn"?"❌ বর্ণের ওপর দিয়ে আঁকো, আবার চেষ্টা করো!":"❌ Trace ON the letter — try again!";
+      $("#tigoSay").textContent="🐯 "+(coverage<0.55
+        ? (q.lang==="bn"?"বর্ণটার সব অংশে আঙুল চালাও।":"Cover the whole letter with your finger.")
+        : (q.lang==="bn"?"বর্ণের লাইনের ওপর থাকো।":"Stay on the letter lines."));
+      return;
+    }
+    done.disabled=true; completeActivity(q,strokes<=8);
   });
   const clear=document.createElement("button"); clear.className="big-btn secondary"; clear.textContent="🧽 Clear";
   clear.addEventListener("click",()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); distance=0; strokes=0; });
