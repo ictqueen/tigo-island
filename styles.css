@@ -135,3 +135,14 @@ h1{font-size:clamp(38px,9vw,64px);line-height:1.02;margin:2px 0}h1 span{color:va
 }
 .tigo-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#123c2b;color:#fff;font-weight:800;font-size:17px;padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);z-index:50;opacity:0;transition:all .3s ease;max-width:92vw;text-align:center}
 .tigo-toast.show{transform:translate(-50%,0);opacity:1}
+
+/* --- Phase 1 island map + hear-button pulse --- */
+.map-wrap{position:relative;padding:0;overflow:hidden;margin-bottom:16px}
+.island-map{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.map-spot{position:absolute;border:0;background:none;cursor:pointer;font:inherit;padding:0}
+.map-spot span{display:inline-block;background:rgba(18,60,43,.88);color:#fff;font-weight:800;font-size:clamp(14px,3.6vw,20px);padding:9px 16px;border-radius:999px;border:3px solid #ffb703;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:bob 2.8s ease-in-out infinite;white-space:nowrap}
+.map-spot:active span{transform:scale(.94)}
+.spot-english{left:4%;top:34%}.spot-bangla{left:36%;bottom:16%}.spot-math{right:4%;top:16%}
+.spot-bangla span{animation-delay:.7s}.spot-math span{animation-delay:1.3s}
+.round-btn.pulse{animation:hearPulse .6s ease}
+@keyframes hearPulse{40%{transform:scale(1.25);background:#ffe29a}}

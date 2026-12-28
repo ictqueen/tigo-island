@@ -8,15 +8,17 @@
 <title>Tigo Island — KG2 English, Bangla & Math Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="leaf l1">🍃</span><span class="leaf l2">🌿</span><span class="leaf l3">🍃</span></div>
 
 <header class="topbar">
   <button class="brand" id="brandBtn" aria-label="Go home">
-    <img class="brand-tiger" src="assets/tigo-hero.jpg" alt="" aria-hidden="true">
+    <img class="brand-tiger" src="assets/icon-192.png" alt="" aria-hidden="true">
     <span><strong>Tigo Island</strong><small>KG2 Adventure</small></span>
   </button>
   <div class="top-actions">
@@ -41,6 +43,12 @@
     </div>
 
     <h2 class="section-title">🗺️ Choose your island</h2>
+    <div class="map-wrap card">
+      <img class="island-map" src="assets/island-map.jpg" alt="Map of Tigo Island: Phonics Forest, Bangla River and Number Mountain">
+      <button class="map-spot spot-english" data-subject="english" aria-label="Phonics Forest, English"><span>🌳 Phonics Forest</span></button>
+      <button class="map-spot spot-bangla" data-subject="bangla" aria-label="Bangla River, বাংলা"><span>🌊 বাংলা নদী</span></button>
+      <button class="map-spot spot-math" data-subject="math" aria-label="Number Mountain, Math"><span>⛰️ Number Mountain</span></button>
+    </div>
     <div class="islands">
       <button class="island english" data-subject="english">
         <img class="island-img" src="assets/island-english.jpg" alt="A 3D baby owl with a storybook in Phonics Forest">
@@ -151,6 +159,6 @@
 </main>
 
 <div id="confetti" aria-hidden="true"></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

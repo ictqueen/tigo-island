@@ -90,29 +90,29 @@ function qRhyme(){
     visual:`<span class="word">${a}</span>`,choices:choices(b,wrong),praise:`${a} – ${b}! They rhyme!`};
 }
 function qSwara(){
-  const [letter,word,emoji] = pick(SWARA);
+  const idx = rand(SWARA.length); const [letter,word,emoji] = SWARA[idx];
   const wrong = sample(SWARA.map((s)=>s[0]),3,letter);
   return {prompt:`শোনো: “${letter}” — কোন বর্ণটি?`,say:`${letter}, ${word}`,lang:"bn",
     visual:`<span>${emoji}</span><div style="font-size:30px;font-weight:800">${word}</div>`,
-    choices:choices(letter,wrong),praise:`${letter} — ${word}! খুব ভালো!`};
+    choices:choices(letter,wrong),praise:`${letter} — ${word}! খুব ভালো!`,audio:["bn-swara-"+idx],praiseAudio:["bn-swara-"+idx,"bn-praise"]};
 }
 function qBanjan(){
-  const [letter,word,emoji] = pick(BANJAN);
+  const idx = rand(BANJAN.length); const [letter,word,emoji] = BANJAN[idx];
   const wrong = sample(BANJAN.map((s)=>s[0]),3,letter);
   return {prompt:`${emoji} ${word} — প্রথম বর্ণ কোনটি?`,say:`${word}. প্রথম বর্ণ কোনটি?`,lang:"bn",
-    visual:`<span>${emoji}</span>`,choices:choices(letter,wrong),praise:`${letter} — ${word}! দারুণ!`};
+    visual:`<span>${emoji}</span>`,choices:choices(letter,wrong),praise:`${letter} — ${word}! দারুণ!`,audio:["bn-word-"+idx,"bn-q-first"],praiseAudio:["bn-word-"+idx,"bn-praise"]};
 }
 function qBnWord(){
   const item = pick(BN_WORDS), wrong = sample(BN_WORDS.map((x)=>x.w),3,item.w);
   return {prompt:`ছবিটি দেখো। সঠিক শব্দ কোনটি?`,say:`ছবিটি দেখো। সঠিক শব্দ কোনটি?`,lang:"bn",
-    visual:`<span>${item.e}</span>`,choices:choices(item.w,wrong),praise:`হ্যাঁ! এটা ${item.w}!`};
+    visual:`<span>${item.e}</span>`,choices:choices(item.w,wrong),praise:`হ্যাঁ! এটা ${item.w}!`,audio:["bn-q-picture"],praiseAudio:[BN_WORD_AUDIO[item.w],"bn-praise"]};
 }
 function qBnNumber(){
   const n = 1 + rand(20), obj = pick(OBJECTS);
   const wrong = shuffle([n+1,n-1,n+2,n+10].filter((x)=>x>0&&x<=30)).slice(0,3);
   return {prompt:`গুনে বলো — কয়টি আছে?`,say:`গুনে বলো, কয়টি আছে?`,lang:"bn",
     visual:`<span class="objects">${obj.repeat(n)}</span>`,
-    choices:choices(toBn(n),wrong.map(toBn)),praise:`ঠিক! ${toBn(n)}টি আছে!`};
+    choices:choices(toBn(n),wrong.map(toBn)),praise:`ঠিক! ${toBn(n)}টি আছে!`,audio:["bn-q-count"],praiseAudio:["bn-num-"+n,"bn-praise"]};
 }
 function qCount(){
   const n = 3 + rand(15), obj = pick(OBJECTS);
@@ -170,7 +170,31 @@ function mastery(id){ const s=state.skills[id]; if(!s||!s.attempts) return "New 
   return acc>=0.65 ? "Practising 🌱" : "Needs help 🤲"; }
 
 /* ---------- audio (prototype: device voice) ---------- */
-function speak(text,lang){
+
+/* Recorded Bangla voice pack (one sprite file, so it works on every device,
+   even with no Bangla voice installed). */
+const BN_WORD_AUDIO={"মাছ":"bn-word-16","ফুল":"bn-word-13","আম":"bn-swara-1","কলম":"bn-word-0","বই":"bn-word-14","জাম":"bn-word-jam","পানি":"bn-word-pani","ভাত":"bn-word-15","নৌকা":"bn-word-11","পাখি":"bn-word-12","গরু":"bn-word-2","হাতি":"bn-word-21"};
+const BN_CLIPS={"bn-welcome": [0.0, 3.872], "bn-hint": [4.122, 3.736], "bn-num-1": [8.108, 0.69], "bn-num-10": [9.048, 0.963], "bn-num-11": [10.261, 0.736], "bn-num-12": [11.247, 0.781], "bn-num-13": [12.278, 0.599], "bn-num-14": [13.128, 0.781], "bn-num-15": [14.159, 0.736], "bn-num-16": [15.145, 0.645], "bn-num-17": [16.04, 0.918], "bn-num-18": [17.207, 0.736], "bn-num-19": [18.193, 0.781], "bn-num-2": [19.224, 0.872], "bn-num-20": [20.346, 0.918], "bn-num-3": [21.514, 0.599], "bn-num-4": [22.363, 0.645], "bn-num-5": [23.258, 0.736], "bn-num-6": [24.244, 0.645], "bn-num-7": [25.139, 0.781], "bn-num-8": [26.17, 0.69], "bn-num-9": [27.111, 1.736], "bn-praise": [29.096, 2.372], "bn-q-count": [31.718, 2.463], "bn-q-first": [34.432, 2.281], "bn-q-picture": [36.963, 3.236], "bn-swara-0": [40.449, 1.963], "bn-swara-1": [42.662, 1.645], "bn-swara-10": [44.556, 1.736], "bn-swara-2": [46.542, 1.781], "bn-swara-3": [48.574, 1.827], "bn-swara-4": [50.65, 1.736], "bn-swara-5": [52.636, 1.736], "bn-swara-6": [54.622, 1.781], "bn-swara-7": [56.653, 2.054], "bn-swara-8": [58.957, 2.054], "bn-swara-9": [61.261, 1.781], "bn-try": [63.292, 2.372], "bn-word-0": [65.914, 0.736], "bn-word-1": [66.9, 0.918], "bn-word-10": [68.068, 1.099], "bn-word-11": [69.417, 1.008], "bn-word-12": [70.676, 0.69], "bn-word-13": [71.616, 0.645], "bn-word-14": [72.511, 0.781], "bn-word-15": [73.542, 0.918], "bn-word-16": [74.71, 1.008], "bn-word-17": [75.968, 0.781], "bn-word-18": [76.999, 0.827], "bn-word-19": [78.076, 0.872], "bn-word-2": [79.198, 0.781], "bn-word-20": [80.229, 0.872], "bn-word-21": [81.352, 0.736], "bn-word-3": [82.337, 0.872], "bn-word-4": [83.459, 0.827], "bn-word-5": [84.536, 0.736], "bn-word-6": [85.522, 1.19], "bn-word-7": [86.962, 0.781], "bn-word-8": [87.994, 0.781], "bn-word-9": [89.025, 0.645], "bn-word-jam": [89.92, 0.963], "bn-word-pani": [91.133, 0.645]};
+let bnPlayer=null, bnTimer=null;
+function playBn(keys){
+  if(!state.sound || typeof Audio==="undefined") return false;
+  const list=(keys||[]).filter((k)=>BN_CLIPS[k]);
+  if(!list.length) return false;
+  if(!bnPlayer){ bnPlayer=new Audio("assets/audio/bn-voice.mp3"); bnPlayer.preload="auto"; }
+  clearTimeout(bnTimer);
+  let i=0;
+  const step=()=>{
+    if(i>=list.length){ bnPlayer.pause(); return; }
+    const [start,dur]=BN_CLIPS[list[i++]];
+    bnPlayer.currentTime=start;
+    bnPlayer.play().catch(()=>{});
+    bnTimer=setTimeout(step,(dur+0.18)*1000);
+  };
+  step();
+  return true;
+}
+function speak(text,lang,audioKeys){
+  if(lang==="bn" && audioKeys && playBn(audioKeys)) return;
   if(!state.sound || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
@@ -239,7 +263,7 @@ $$("[data-go]").forEach((b)=>b.addEventListener("click",()=>show(b.dataset.go)))
 $("#brandBtn").addEventListener("click",()=>show("home"));
 $("#soundBtn").addEventListener("click",()=>{ state.sound=!state.sound; save();
   $("#soundBtn").textContent=state.sound?"🔊":"🔇"; if(state.sound) speak("Sound on!","en"); });
-$$(".island").forEach((b)=>b.addEventListener("click",()=>openSubject(b.dataset.subject)));
+$$("[data-subject]").forEach((b)=>b.addEventListener("click",()=>openSubject(b.dataset.subject)));
 $("#albumBtn").addEventListener("click",()=>{ renderAlbum(); show("album"); });
 $("#parentBtn").addEventListener("click",()=>show("parent"));
 $("#treasureBtn").addEventListener("click",()=>startTreasure());
@@ -270,7 +294,7 @@ function openSubject(sub,fromHistory){ currentSubject=sub;
     b.addEventListener("click",()=>startGame([{subject:sub,skill}],5,skill.title));
     $("#skillList").appendChild(b);
   }
-  if(!fromHistory) speak(sub==="bangla"?"বাংলা নদীতে স্বাগতম!":`${s.name}! Pick a game.`, sub==="bangla"?"bn":"en");
+  if(!fromHistory){ if(sub==="bangla") playBn(["bn-welcome"]); else speak(`${s.name}! Pick a game.`,"en"); }
   show("subject",{push:!fromHistory});
 }
 
@@ -304,9 +328,9 @@ function nextQuestion(){
     b.addEventListener("click",()=>answer(b,c));
     box.appendChild(b);
   }
-  speak(q.say,q.lang);
+  speak(q.say,q.lang,q.audio);
 }
-$("#hearBtn").addEventListener("click",()=>{ if(session&&session.current) speak(session.current.say,session.current.lang); });
+$("#hearBtn").addEventListener("click",()=>{ const b=$("#hearBtn"); b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); if(session&&session.current) speak(session.current.say,session.current.lang,session.current.audio); });
 $("#quitGame").addEventListener("click",()=>{ session=null; show("home"); });
 
 function answer(btn,choice){
@@ -318,16 +342,16 @@ function answer(btn,choice){
     if(session.misses===0) session.firstTry++;
     btn.classList.add("correct"); beep(true);
     $("#feedback").textContent="🎉 "+q.praise;
-    speak(q.praise,q.lang);
+    speak(q.praise,q.lang,q.praiseAudio||(q.lang==="bn"?["bn-praise"]:null));
     $$("#choices .choice").forEach((b)=>b.disabled=true);
     session.index++;
     setTimeout(nextQuestion,1350);
   }else{
     session.misses++; beep(false);
     btn.classList.add("try-again"); btn.disabled=true;
-    if(session.misses===1){ $("#feedback").textContent="💪 Good try! Listen again and look carefully.";
-      speak(q.say,q.lang); }
-    else if(session.misses===2){ $("#feedback").textContent="🐯 Tigo hint: one wrong answer disappeared!";
+    if(session.misses===1){ $("#feedback").textContent=q.lang==="bn"?"💪 আবার চেষ্টা করো! শুনে দেখো।":"💪 Good try! Listen again and look carefully.";
+      if(q.lang==="bn") playBn(["bn-try"]); setTimeout(()=>speak(q.say,q.lang,q.audio),q.lang==="bn"?2600:0); }
+    else if(session.misses===2){ $("#feedback").textContent=q.lang==="bn"?"🐯 টিগো সাহায্য করছে — একটা ভুল উত্তর চলে গেছে!":"🐯 Tigo hint: one wrong answer disappeared!"; if(q.lang==="bn") playBn(["bn-hint"]);
       const wrong=$$("#choices .choice").find((b)=>!b.disabled && b!==btn && !b.classList.contains("correct"));
       // hide another wrong choice if present
       const buttons=$$("#choices .choice");
