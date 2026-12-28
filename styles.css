@@ -247,3 +247,17 @@ main{max-width:none;width:100%;padding:0 0 40px}
   .hero-left .mascot-wrap{width:min(220px,60vw)}
   .hero-map .island-map{height:auto;aspect-ratio:4/3.4}
 }
+
+/* --- animated Tigo pose cycle --- */
+.mascot-wrap{position:relative}
+.tigo-anim{width:100%;aspect-ratio:1;border-radius:36px;background-image:url(assets/tigo-poses.jpg);background-size:200% 200%;background-repeat:no-repeat;box-shadow:0 22px 44px rgba(90,50,0,.28);animation:tigoPoses 4.8s steps(1) infinite,tigoBounce 1.6s ease-in-out infinite}
+@keyframes tigoPoses{
+  0%,24.9%{background-position:0% 0%}
+  25%,49.9%{background-position:100% 0%}
+  50%,74.9%{background-position:100% 100%}
+  75%,100%{background-position:0% 100%}
+}
+@keyframes tigoBounce{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-14px) rotate(.8deg) scale(1.015)}}
+.spark{position:absolute;font-size:34px;animation:floaty 3s ease-in-out infinite;pointer-events:none}
+.spark.s1{top:-12px;left:-8px}.spark.s2{top:16%;right:-14px;animation-delay:.8s}.spark.s3{bottom:8%;left:-16px;animation-delay:1.5s}
+@media(prefers-reduced-motion:reduce){.tigo-anim{animation:none}}
