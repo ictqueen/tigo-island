@@ -30,6 +30,22 @@ const OBJECTS = ["🍎","🥭","🍌","⭐","🎈","🐟","🌸","🍊","🧁","
 const SHAPES = [{n:"circle",e:"⭕"},{n:"square",e:"🟦"},{n:"triangle",e:"🔺"},{n:"star",e:"⭐"},{n:"heart",e:"❤️"},{n:"rectangle",e:"🟩"}];
 const STICKERS = ["🦁","🐘","🦋","🌈","🚀","🍦","🎈","🐢","🦉","🌻","🍓","⚽","🎨","🪁","🐬","🍰"];
 
+const FRIENDS={english:"🦉 Ollie the owl helps Tigo with English sounds",bangla:"🐬 Nodi the dolphin helps Tigo with Bangla",math:"🐘 Golu the elephant helps Tigo with numbers"};
+const CURRICULUM={
+ "en-sounds":["Communication, Language & Literacy","Hear and identify initial letter sounds"],
+ "en-cvc":["Communication, Language & Literacy","Blend sounds to read simple CVC words"],
+ "en-sight":["Communication, Language & Literacy","Recognise common sight words"],
+ "en-digraph":["Communication, Language & Literacy","Know digraphs sh, ch, th, ck, ng"],
+ "en-rhyme":["Communication, Language & Literacy","Hear and match rhyming words"],
+ "bn-swara":["বাংলা ভাষা","স্বরবর্ণ চেনা ও শব্দের সঙ্গে মেলানো"],
+ "bn-banjan":["বাংলা ভাষা","ব্যঞ্জনবর্ণ ও প্রথম বর্ণ চেনা"],
+ "bn-words":["বাংলা ভাষা","ছবি দেখে পরিচিত শব্দ পড়া"],
+ "bn-numbers":["বাংলা ভাষা ও গণিত","বাংলা সংখ্যা ১–২০ গোনা"],
+ "ma-count":["Mathematics","Count objects reliably to 20"],
+ "ma-order":["Mathematics","Before, after and between numbers to 50"],
+ "ma-add":["Mathematics","Add within 20 using pictures"],
+ "ma-sub":["Mathematics","Subtract within 20 using pictures"],
+ "ma-shape":["Mathematics","Name shapes and continue patterns"]};
 const SUBJECTS = {
   english:{name:"Phonics Forest",emoji:"🌳",img:"assets/island-english.jpg",bn:"English",color:"linear-gradient(140deg,#38b000,#1b7a43)",desc:"Sounds, blending and sight words"},
   bangla:{name:"Bangla River",emoji:"🌊",img:"assets/island-bangla.jpg",bn:"বাংলা",color:"linear-gradient(140deg,#00a6d6,#065a8a)",desc:"বর্ণ, শব্দ আর বাংলা সংখ্যা"},
@@ -286,7 +302,7 @@ function renderHome(){
 function openSubject(sub,fromHistory){ currentSubject=sub;
   const s=SUBJECTS[sub];
   $("#subjectHead").style.background=s.color;
-  $("#subjectHead").innerHTML=`<img class="subject-img" src="${s.img}" alt=""><h2>${s.name}</h2><p>${s.desc}</p>`;
+  $("#subjectHead").innerHTML=`<img class="subject-img" src="${s.img}" alt=""><h2>${s.name}</h2><p>${s.desc}</p><p class="friend-line">${FRIENDS[sub]}</p>`;
   $("#skillList").innerHTML="";
   for(const skill of SKILLS[sub]){
     const b=document.createElement("button"); b.className="skill";
@@ -335,11 +351,12 @@ $("#quitGame").addEventListener("click",()=>{ session=null; show("home"); });
 
 function answer(btn,choice){
   const q=session.current, slot=q._slot;
-  const st=skillStat(slot.skill.id); st.attempts++;
+  const st=skillStat(slot.skill.id);
   const ps=session.perSkill[slot.skill.id]||(session.perSkill[slot.skill.id]={total:0,correct:0});
+  if(!q._counted){ q._counted=true; ps.total++; st.attempts++; }
   if(choice.correct){
-    st.correct++; ps.total++; ps.correct++; session.correct++;
-    if(session.misses===0) session.firstTry++;
+    session.correct++;
+    if(session.misses===0){ session.firstTry++; ps.correct++; st.correct++; }
     btn.classList.add("correct"); beep(true);
     $("#feedback").textContent="🎉 "+q.praise;
     speak(q.praise,q.lang,q.praiseAudio||(q.lang==="bn"?["bn-praise"]:null));
@@ -372,7 +389,7 @@ function finishGame(){
   state.flowers+=1; state.games++; state.lastPlayed=new Date().toISOString();
   for(const [id,ps] of Object.entries(session.perSkill)){
     const st=skillStat(id); st.sessions++;
-    if(ps.total && ps.correct/ps.total>=0.8) st.secureSessions++;
+    if(ps.total>=3 && ps.correct/ps.total>=0.8) st.secureSessions++;
   }
   save();
   $("#resultTitle").textContent = score===total ? "WOW! Perfect! 🏆" : score>=total*0.6 ? "Great job, explorer! 🎉" : "Good trying! Tigo is proud 🐯";
@@ -414,20 +431,36 @@ function renderAlbum(){
 }
 
 /* ---------- parent ---------- */
-$("#gateBtn").addEventListener("click",()=>{
-  if(+$("#gateInput").value===12){ $("#parentGate").classList.add("hidden");
+let gateA=0,gateB=0,gateHeld=false,gateTimer=null;
+function newGate(){
+  gateA=6+rand(4); gateB=7+rand(3); gateHeld=false;
+  $("#gateQ").innerHTML=`What is <b>${gateA} × ${gateB}</b>?`;
+  $("#gateInput").value=""; $("#gateMsg").textContent="First press and hold the Open button for 2 seconds, then answer.";
+  $("#gateBtn").textContent="Hold to open";
+}
+$("#parentBtn").addEventListener("click",newGate);
+const gateBtnEl=$("#gateBtn");
+function gatePress(e){ e.preventDefault(); gateBtnEl.textContent="Keep holding…";
+  gateTimer=setTimeout(()=>{ gateHeld=true; gateBtnEl.textContent="Now tap Open"; $("#gateMsg").textContent="Good — now type the answer and tap Open."; },2000); }
+function gateRelease(){ clearTimeout(gateTimer); if(!gateHeld) gateBtnEl.textContent="Hold to open"; }
+gateBtnEl.addEventListener("pointerdown",gatePress);
+gateBtnEl.addEventListener("pointerup",gateRelease);
+gateBtnEl.addEventListener("pointerleave",gateRelease);
+gateBtnEl.addEventListener("click",()=>{
+  if(!gateHeld){ $("#gateMsg").textContent="Please press and hold the button for 2 seconds first."; return; }
+  if(+$("#gateInput").value===gateA*gateB){ $("#parentGate").classList.add("hidden");
     $("#parentDash").classList.remove("hidden"); renderDash(); }
-  else $("#gateMsg").textContent="Please try again.";
+  else { $("#gateMsg").textContent="Please try again."; newGate(); }
 });
 function renderDash(){
   const rows=Object.entries(SUBJECTS).map(([sub,s])=>{
-    const skills=SKILLS[sub].map((sk)=>`<div>${sk.icon} <b>${sk.title}</b> — <span class="badge">${mastery(sk.id)}</span></div>`).join("");
+    const skills=SKILLS[sub].map((sk)=>`<div class="dash-skill">${sk.icon} <b>${sk.title}</b> — <span class="badge">${mastery(sk.id)}</span><br><small>${CURRICULUM[sk.id][0]}: ${CURRICULUM[sk.id][1]}</small></div>`).join("");
     return `<div class="dash-box"><strong>${s.emoji} ${s.name}</strong>${skills}</div>`;
   }).join("");
   $("#dashSummary").innerHTML=`<h3>⭐ ${state.stars} stars • 🎨 ${state.stickers.length} stickers • 🎮 ${state.games} games finished</h3>
     <p>${state.lastPlayed?`Last played: ${new Date(state.lastPlayed).toLocaleString()}`:"No games played yet — start with Today’s Mission (about 10 minutes)."}</p>
     <div class="dash-grid">${rows}</div>
-    <p><b>How to read this:</b> Secure = did well in two separate sessions. Practising = getting there. Needs help = play that game together and talk about the answers.</p>`;
+    <p><b>How to read this:</b> Secure = at least 80% first-try correct in two separate sessions (min. 3 questions each). Practising = getting there. Needs help = play that game together and talk about the answers.</p>`;
 }
 $("#exportBtn").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
