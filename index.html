@@ -8,7 +8,7 @@
 <title>Tigo Island — KG2 English, Bangla & Math Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -32,23 +32,27 @@
   <!-- HOME -->
   <section id="view-home" class="view active">
     <div class="hero card">
-      <div class="mascot-wrap"><img class="tiger-photo" src="assets/tigo-hero.jpg" alt="Tigo, a lively 3D Royal Bengal tiger cub waving hello"></div>
-      <div class="hero-text">
-        <p class="hello">Hello, little explorer! 👋</p>
-        <h1>I am <span>Tigo</span></h1>
-        <p class="sub">Your Royal Bengal tiger friend. Let’s play, learn and collect stickers!</p>
-        <p class="sub bn">চলো খেলি, শিখি আর স্টিকার জিতি!</p>
+      <div class="hero-left">
+        <div class="hero-text">
+          <p class="hello">Hello, little explorer! 👋</p>
+          <h1>I am <span>Tigo</span></h1>
+          <p class="sub">Your Royal Bengal tiger friend. Let’s play, learn and collect stickers!</p>
+          <p class="sub bn">চলো খেলি, শিখি আর স্টিকার জিতি!</p>
+        </div>
+        <div class="mascot-wrap"><img class="tiger-photo" src="assets/tigo-hero.jpg" alt="Tigo, a lively 3D Royal Bengal tiger cub waving hello"></div>
         <button class="big-btn mission-btn" id="missionBtn">▶️ Today’s Mission <small>3 games + treasure</small></button>
       </div>
-    </div>
-
-    <h2 class="section-title">🗺️ Choose your island</h2>
+      <div class="hero-map">
+        <h2 class="map-title">🗺️ Choose your island</h2>
     <div class="map-wrap card">
       <img class="island-map" src="assets/island-map.jpg" alt="Map of Tigo Island: Phonics Forest, Bangla River and Number Mountain">
       <button class="map-spot spot-english" data-subject="english" aria-label="Phonics Forest, English"><img src="assets/island-english.jpg" alt=""><span>🌳 Phonics Forest</span><small id="prog-english"></small></button>
       <button class="map-spot spot-bangla" data-subject="bangla" aria-label="Bangla River, বাংলা"><img src="assets/island-bangla.jpg" alt=""><span>🌊 বাংলা নদী</span><small id="prog-bangla"></small></button>
       <button class="map-spot spot-math" data-subject="math" aria-label="Number Mountain, Math"><img src="assets/island-math.jpg" alt=""><span>⛰️ Number Mountain</span><small id="prog-math"></small></button>
     </div>
+      </div>
+    </div>
+
 
     <div class="home-row">
       <button class="wide-card treasure" id="treasureBtn"><span>💎</span><strong>Treasure Hunt</strong><small>8 fun questions • win a sticker</small></button>
@@ -140,6 +144,6 @@
 </main>
 
 <div id="confetti" aria-hidden="true"></div>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

@@ -229,3 +229,21 @@ main{max-width:none;width:100%;padding:0 0 40px}
   .map-spot img{width:104px;height:104px;border-width:5px}
   .spot-english{left:22%;top:34%}.spot-bangla{left:50%;top:68%}.spot-math{left:78%;top:30%}
 }
+
+/* --- first slide: text above smaller Tigo, island map beside --- */
+#view-home .hero{grid-template-columns:minmax(300px,34%) 1fr;gap:26px;padding:20px 3vw;min-height:calc(100dvh - 72px);align-items:stretch}
+.hero-left{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:8px}
+.hero-left .hero-text{text-align:center}
+.hero-left h1{font-size:clamp(44px,5.4vw,76px)}
+.hero-left .sub{margin:6px auto;font-size:clamp(17px,1.7vw,22px)}
+.hero-left .mascot-wrap{width:min(300px,72vw)}
+.hero-left .mission-btn{width:min(340px,100%)}
+.hero-map{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.map-title{font-family:"Fredoka","Baloo Da 2",sans-serif;font-size:clamp(28px,3.4vw,44px);margin:0 0 12px;text-align:center}
+.hero-map .map-wrap{margin:0}
+.hero-map .island-map{aspect-ratio:auto;height:min(72dvh,760px);width:100%;object-fit:cover}
+@media(max-width:900px){
+  #view-home .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left .mascot-wrap{width:min(220px,60vw)}
+  .hero-map .island-map{height:auto;aspect-ratio:4/3.4}
+}
