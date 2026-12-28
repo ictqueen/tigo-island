@@ -9,6 +9,13 @@ const sample = (a, n, exclude) => shuffle(a.filter((x) => x !== exclude)).slice(
 const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 const toBn = (n) => String(n).split("").map((d) => BN_DIGITS[+d] ?? d).join("");
 
+/* Attractive 3D word pictures (sprite sheets) */
+const WORD_SPRITES={"cat": ["word-sheet-1", 0, 0], "dog": ["word-sheet-1", 1, 0], "sun": ["word-sheet-1", 2, 0], "pig": ["word-sheet-1", 3, 0], "hen": ["word-sheet-1", 0, 1], "fish": ["word-sheet-1", 1, 1], "bird": ["word-sheet-1", 2, 1], "cake": ["word-sheet-1", 3, 1], "ball": ["word-sheet-1", 0, 2], "mango": ["word-sheet-1", 1, 2], "apple": ["word-sheet-1", 2, 2], "banana": ["word-sheet-1", 3, 2], "tiger": ["word-sheet-2", 0, 0], "elephant": ["word-sheet-2", 1, 0], "book": ["word-sheet-2", 2, 0], "bus": ["word-sheet-2", 3, 0], "egg": ["word-sheet-2", 0, 1], "frog": ["word-sheet-2", 1, 1], "goat": ["word-sheet-2", 2, 1], "hat": ["word-sheet-2", 3, 1], "kite": ["word-sheet-2", 0, 2], "lion": ["word-sheet-2", 1, 2], "moon": ["word-sheet-2", 2, 2], "nose": ["word-sheet-2", 3, 2], "orange": ["word-sheet-3", 0, 0], "pen": ["word-sheet-3", 1, 0], "queen": ["word-sheet-3", 2, 0], "rain": ["word-sheet-3", 3, 0], "ship": ["word-sheet-3", 0, 1], "tree": ["word-sheet-3", 1, 1], "umbrella": ["word-sheet-3", 2, 1], "van": ["word-sheet-3", 3, 1], "water": ["word-sheet-3", 0, 2], "box": ["word-sheet-3", 1, 2], "yak": ["word-sheet-3", 2, 2], "zebra": ["word-sheet-3", 3, 2], "bn-mach": ["word-sheet-4", 0, 0], "bn-phul": ["word-sheet-4", 1, 0], "bn-aam": ["word-sheet-4", 2, 0], "bn-kolom": ["word-sheet-4", 3, 0], "bn-boi": ["word-sheet-4", 0, 1], "bn-jam": ["word-sheet-4", 1, 1], "bn-pani": ["word-sheet-4", 2, 1], "bn-bhaat": ["word-sheet-4", 3, 1], "bn-nouka": ["word-sheet-4", 0, 2], "bn-pakhi": ["word-sheet-4", 1, 2], "bn-goru": ["word-sheet-4", 2, 2], "bn-hati": ["word-sheet-4", 3, 2]};
+const BN_IMG={"মাছ":"bn-mach","ফুল":"bn-phul","আম":"bn-aam","কলম":"bn-kolom","বই":"bn-boi","জাম":"bn-jam","পানি":"bn-pani","ভাত":"bn-bhaat","নৌকা":"bn-nouka","পাখি":"bn-pakhi","গরু":"bn-goru","হাতি":"bn-hati"};
+function wordImg(key,cls){
+  const s=WORD_SPRITES[key]; if(!s) return "";
+  return `<span class="word-pic ${cls||""}" role="img" aria-label="${key}" style="background-image:url(assets/${s[0]}.jpg);background-position:${s[1]*33.333}% ${s[2]*50}%"></span>`;
+}
 /* ---------- content banks (KG2) ---------- */
 const EN_WORDS = [
   {w:"cat",e:"🐱"},{w:"dog",e:"🐶"},{w:"sun",e:"☀️"},{w:"pig",e:"🐷"},{w:"hen",e:"🐔"},
@@ -94,14 +101,14 @@ function qInitialSound(){
   const wrong = sample(EN_WORDS.filter((x)=>x.w[0]!==letter),3).map((x)=>`${x.e}`);
   return {prompt:`Tap the picture that starts with “${letter}” — ${letter} for…?`,say:`Tap the picture that starts with the sound ${letter}.`,lang:"en",
     visual:`<span class="word">${letter.toUpperCase()} ${letter}</span>`,
-    choices:shuffle([{label:item.e,sub:item.w,correct:true},...sample(EN_WORDS.filter((x)=>x.w[0]!==letter),3).map((x)=>({label:x.e,sub:x.w,correct:false}))]),
+    choices:shuffle([{label:wordImg(item.w),sub:item.w,correct:true},...sample(EN_WORDS.filter((x)=>x.w[0]!==letter),3).map((x)=>({label:wordImg(x.w),sub:x.w,correct:false}))]),
     praise:`${letter} for ${item.w}! You heard it!`,audio:["en-sound-"+letter],praiseAudio:["en-sound-"+letter,"en-word-"+item.w,"en-praise"]};
 }
 function qCvc(){
   const w = pick(CVC), item = EN_WORDS.find((x)=>x.w===w);
   const wrong = sample(CVC,3,w);
   return {prompt:`Blend the sounds: ${w.split("").join(" – ")}. Which word is it?`,say:`Blend the sounds. ${w.split("").join(", ")}. Which word is it?`,lang:"en",
-    visual:`<span>${item?item.e:"🔤"}</span>`,choices:choices(w,wrong),praise:`You blended ${w.split("").join("-")} — ${w}!`,audio:w.split("").map((c)=>"en-sound-"+c),praiseAudio:["en-word-"+w,"en-praise"]};
+    visual:wordImg(w,"big")||`<span>🔤</span>`,choices:choices(w,wrong),praise:`You blended ${w.split("").join("-")} — ${w}!`,audio:w.split("").map((c)=>"en-sound-"+c),praiseAudio:["en-word-"+w,"en-praise"]};
 }
 function qSight(){
   const w = pick(SIGHT);
@@ -111,7 +118,7 @@ function qSight(){
 function qDigraph(){
   const item = pick(DIGRAPHS), others = ["sh","ch","th","ck","ng"].filter((d)=>d!==item.d);
   return {prompt:`${item.e} ${item.w} — which sound friends start this word?`,say:`${item.w}. Which sound friends?`,lang:"en",
-    visual:`<span>${item.e}</span>`,choices:choices(item.d,sample(others,3)),praise:`${item.d} — ${item.w}! Great listening!`,audio:["en-word-"+item.w],praiseAudio:["en-word-"+item.w,"en-praise"]};
+    visual:wordImg(item.w,"big"),choices:choices(item.d,sample(others,3)),praise:`${item.d} — ${item.w}! Great listening!`,audio:["en-word-"+item.w],praiseAudio:["en-word-"+item.w,"en-praise"]};
 }
 function qRhyme(){
   const [a,b] = pick(RHYMES), wrong = sample(RHYMES.map((r)=>r[1]),3,b);
@@ -134,7 +141,7 @@ function qBanjan(){
 function qBnWord(){
   const item = pick(BN_WORDS), wrong = sample(BN_WORDS.map((x)=>x.w),3,item.w);
   return {prompt:`ছবিটি দেখো। সঠিক শব্দ কোনটি?`,say:`ছবিটি দেখো। সঠিক শব্দ কোনটি?`,lang:"bn",
-    visual:`<span>${item.e}</span>`,choices:choices(item.w,wrong),praise:`হ্যাঁ! এটা ${item.w}!`,audio:["bn-q-picture"],praiseAudio:[BN_WORD_AUDIO[item.w],"bn-praise"]};
+    visual:wordImg(BN_IMG[item.w],"big"),choices:choices(item.w,wrong),praise:`হ্যাঁ! এটা ${item.w}!`,audio:["bn-q-picture"],praiseAudio:[BN_WORD_AUDIO[item.w],"bn-praise"]};
 }
 function qBnNumber(){
   const n = 1 + rand(20), obj = pick(OBJECTS);
@@ -334,7 +341,7 @@ function openSubject(sub,fromHistory){ currentSubject=sub;
 /* ---------- interactive activities: match / build (drag) / trace ---------- */
 function qEnMatch(){ const items=sample(EN_WORDS,3);
   return {type:"match",prompt:"Match the picture with its word!",say:"Match the pairs!",lang:"en",audio:["en-match"],
-    pairs:items.map((x)=>[x.e,x.w]),praise:"All matched! Super!",praiseAudio:["en-praise"],visual:"<span>🃏</span>",choices:[]};}
+    pairs:items.map((x)=>[wordImg(x.w),x.w]),praise:"All matched! Super!",praiseAudio:["en-praise"],visual:"<span>🃏</span>",choices:[]};}
 function qBnMatch(){ const idxs=shuffle(BANJAN.map((_,i)=>i)).slice(0,3);
   return {type:"match",prompt:"ছবির সঙ্গে বর্ণ মেলাও!",say:"মিল খুঁজি!",lang:"bn",audio:["bn-q-picture"],
     pairs:idxs.map((i)=>[BANJAN[i][2]+" "+BANJAN[i][1],BANJAN[i][0]]),praise:"সব মিলে গেছে! দারুণ!",praiseAudio:["bn-praise"],visual:"<span>🃏</span>",choices:[]};}
@@ -343,7 +350,7 @@ function qMaMatch(){ const ns=sample([2,3,4,5,6,7,8,9],3), obj=pick(OBJECTS);
     pairs:ns.map((n)=>[obj.repeat(n),String(n)]),praise:"All matched! Super counting!",praiseAudio:["en-praise"],visual:"<span>🃏</span>",choices:[]};}
 function qEnBuild(){ const w=pick(CVC), item=EN_WORDS.find((x)=>x.w===w);
   return {type:"build",prompt:`Build the word: ${w}`,say:`Build the word ${w}.`,lang:"en",audio:["en-build","en-word-"+w],
-    tiles:w.split(""),visual:`<span>${item?item.e:"🧱"}</span>`,praise:`You built ${w}!`,praiseAudio:["en-word-"+w,"en-praise"],choices:[]};}
+    tiles:w.split(""),visual:wordImg(w,"big"),praise:`You built ${w}!`,praiseAudio:["en-word-"+w,"en-praise"],choices:[]};}
 function qBnBuild(){ const start=1+rand(12), seq=[start,start+1,start+2,start+3];
   return {type:"build",prompt:"সংখ্যাগুলো ক্রমে সাজাও",say:"সংখ্যা সাজাই",lang:"bn",audio:["bn-q-count"],
     tiles:seq.map(toBn),visual:"<span>🧱</span>",praise:"ঠিক ক্রমে সাজিয়েছো!",praiseAudio:["bn-praise"],choices:[]};}
@@ -385,7 +392,7 @@ function renderMatch(q,box){
   const lefts=shuffle(q.pairs.map((p,i)=>({label:p[0],pair:i})));
   const rights=shuffle(q.pairs.map((p,i)=>({label:p[1],pair:i})));
   const mk=(item,side)=>{
-    const b=document.createElement("button"); b.className="choice match-card"; b.textContent=item.label;
+    const b=document.createElement("button"); b.className="choice match-card"; b.innerHTML=item.label;
     b.setAttribute("aria-label",item.label);
     b.addEventListener("click",()=>{
       if(b.disabled) return;
