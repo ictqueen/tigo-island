@@ -45,7 +45,16 @@ const CURRICULUM={
  "ma-order":["Mathematics","Before, after and between numbers to 50"],
  "ma-add":["Mathematics","Add within 20 using pictures"],
  "ma-sub":["Mathematics","Subtract within 20 using pictures"],
- "ma-shape":["Mathematics","Name shapes and continue patterns"]};
+ "ma-shape":["Mathematics","Name shapes and continue patterns"],
+ "en-match":["Communication, Language & Literacy","Match pictures to written words"],
+ "en-build":["Communication, Language & Literacy","Spell simple words letter by letter"],
+ "en-trace":["Physical Development / Literacy","Form letters with finger tracing"],
+ "bn-match":["বাংলা ভাষা","বর্ণ ও ছবির মিল খোঁজা"],
+ "bn-build":["বাংলা ভাষা ও গণিত","বাংলা সংখ্যা ক্রমানুসারে সাজানো"],
+ "bn-trace":["বাংলা ভাষা","আঙুল দিয়ে বাংলা বর্ণ আঁকা"],
+ "ma-match":["Mathematics","Match numerals to quantities"],
+ "ma-build":["Mathematics","Order numbers in sequence"],
+ "ma-trace":["Mathematics","Form numerals with finger tracing"]};
 const SUBJECTS = {
   english:{name:"Phonics Forest",emoji:"🌳",img:"assets/island-english.jpg",bn:"English",color:"linear-gradient(140deg,#38b000,#1b7a43)",desc:"Sounds, blending and sight words"},
   bangla:{name:"Bangla River",emoji:"🌊",img:"assets/island-bangla.jpg",bn:"বাংলা",color:"linear-gradient(140deg,#00a6d6,#065a8a)",desc:"বর্ণ, শব্দ আর বাংলা সংখ্যা"},
@@ -57,20 +66,29 @@ const SKILLS = {
     {id:"en-cvc",icon:"🧩",title:"Blend the Word",sub:"c-a-t makes cat!",gen:qCvc},
     {id:"en-sight",icon:"👀",title:"Sight Words",sub:"Words we read in a flash",gen:qSight},
     {id:"en-digraph",icon:"🤝",title:"Sound Friends",sub:"sh, ch, th, ck, ng",gen:qDigraph},
-    {id:"en-rhyme",icon:"🎵",title:"Rhyming Words",sub:"cat – hat, sun – fun",gen:qRhyme}
+    {id:"en-rhyme",icon:"🎵",title:"Rhyming Words",sub:"cat – hat, sun – fun",gen:qRhyme},
+    {id:"en-match",icon:"🃏",title:"Match the Pairs",sub:"Picture + word friends",gen:qEnMatch},
+    {id:"en-build",icon:"🧱",title:"Build the Word",sub:"Drag letters to spell",gen:qEnBuild},
+    {id:"en-trace",icon:"✏️",title:"Trace the Letter",sub:"Draw with your finger",gen:qEnTrace}
   ],
   bangla:[
     {id:"bn-swara",icon:"অ",title:"স্বরবর্ণ",sub:"অ আ ই ঈ — শোনো আর ট্যাপ করো",gen:qSwara},
     {id:"bn-banjan",icon:"ক",title:"ব্যঞ্জনবর্ণ",sub:"ক খ গ ঘ — ছবি দেখে বর্ণ",gen:qBanjan},
     {id:"bn-words",icon:"🐟",title:"ছবি ও শব্দ",sub:"মাছ, ফুল, আম, কলম",gen:qBnWord},
-    {id:"bn-numbers",icon:"১২",title:"বাংলা সংখ্যা",sub:"১ থেকে ২০ পর্যন্ত গুনি",gen:qBnNumber}
+    {id:"bn-numbers",icon:"১২",title:"বাংলা সংখ্যা",sub:"১ থেকে ২০ পর্যন্ত গুনি",gen:qBnNumber},
+    {id:"bn-match",icon:"🃏",title:"মিল খুঁজি",sub:"বর্ণ আর ছবি মেলাও",gen:qBnMatch},
+    {id:"bn-build",icon:"🧱",title:"সংখ্যা সাজাই",sub:"১ ২ ৩ ক্রমে সাজাও",gen:qBnBuild},
+    {id:"bn-trace",icon:"✏️",title:"বর্ণ আঁকি",sub:"আঙুল দিয়ে বর্ণ আঁকো",gen:qBnTrace}
   ],
   math:[
     {id:"ma-count",icon:"🍎",title:"Count with Tigo",sub:"Tap how many you see",gen:qCount},
     {id:"ma-order",icon:"🔢",title:"Before, After, Between",sub:"Numbers up to 50",gen:qOrder},
     {id:"ma-add",icon:"➕",title:"Adding Fun",sub:"Add within 20 with pictures",gen:qAdd},
     {id:"ma-sub",icon:"➖",title:"Take Away",sub:"Subtract within 20",gen:qSubtract},
-    {id:"ma-shape",icon:"🔺",title:"Shapes & Patterns",sub:"What comes next?",gen:qShapePattern}
+    {id:"ma-shape",icon:"🔺",title:"Shapes & Patterns",sub:"What comes next?",gen:qShapePattern},
+    {id:"ma-match",icon:"🃏",title:"Number Match",sub:"Match number + pictures",gen:qMaMatch},
+    {id:"ma-build",icon:"🧱",title:"Order the Numbers",sub:"Drag 1, 2, 3 in order",gen:qMaBuild},
+    {id:"ma-trace",icon:"✏️",title:"Trace the Number",sub:"Draw with your finger",gen:qMaTrace}
   ]
 };
 
@@ -82,28 +100,28 @@ function qInitialSound(){
   return {prompt:`Tap the picture that starts with “${letter}” — ${letter} for…?`,say:`Tap the picture that starts with the sound ${letter}.`,lang:"en",
     visual:`<span class="word">${letter.toUpperCase()} ${letter}</span>`,
     choices:shuffle([{label:item.e,sub:item.w,correct:true},...sample(EN_WORDS.filter((x)=>x.w[0]!==letter),3).map((x)=>({label:x.e,sub:x.w,correct:false}))]),
-    praise:`${letter} for ${item.w}! You heard it!`};
+    praise:`${letter} for ${item.w}! You heard it!`,audio:["en-sound-"+letter],praiseAudio:["en-sound-"+letter,"en-word-"+item.w,"en-praise"]};
 }
 function qCvc(){
   const w = pick(CVC), item = EN_WORDS.find((x)=>x.w===w);
   const wrong = sample(CVC,3,w);
   return {prompt:`Blend the sounds: ${w.split("").join(" – ")}. Which word is it?`,say:`Blend the sounds. ${w.split("").join(", ")}. Which word is it?`,lang:"en",
-    visual:`<span>${item?item.e:"🔤"}</span>`,choices:choices(w,wrong),praise:`You blended ${w.split("").join("-")} — ${w}!`};
+    visual:`<span>${item?item.e:"🔤"}</span>`,choices:choices(w,wrong),praise:`You blended ${w.split("").join("-")} — ${w}!`,audio:w.split("").map((c)=>"en-sound-"+c),praiseAudio:["en-word-"+w,"en-praise"]};
 }
 function qSight(){
   const w = pick(SIGHT);
   return {prompt:`Tap the word “${w}”`,say:`Tap the word ${w}.`,lang:"en",visual:`<span>👀</span>`,
-    choices:choices(w,sample(SIGHT,3,w)),praise:`Yes! That word is “${w}”.`};
+    choices:choices(w,sample(SIGHT,3,w)),praise:`Yes! That word is “${w}”.`,audio:["en-sight-"+w.toLowerCase()],praiseAudio:["en-sight-"+w.toLowerCase(),"en-praise"]};
 }
 function qDigraph(){
   const item = pick(DIGRAPHS), others = ["sh","ch","th","ck","ng"].filter((d)=>d!==item.d);
   return {prompt:`${item.e} ${item.w} — which sound friends start this word?`,say:`${item.w}. Which sound friends?`,lang:"en",
-    visual:`<span>${item.e}</span>`,choices:choices(item.d,sample(others,3)),praise:`${item.d} — ${item.w}! Great listening!`};
+    visual:`<span>${item.e}</span>`,choices:choices(item.d,sample(others,3)),praise:`${item.d} — ${item.w}! Great listening!`,audio:["en-word-"+item.w],praiseAudio:["en-word-"+item.w,"en-praise"]};
 }
 function qRhyme(){
   const [a,b] = pick(RHYMES), wrong = sample(RHYMES.map((r)=>r[1]),3,b);
   return {prompt:`Which word rhymes with “${a}”?`,say:`Which word rhymes with ${a}?`,lang:"en",
-    visual:`<span class="word">${a}</span>`,choices:choices(b,wrong),praise:`${a} – ${b}! They rhyme!`};
+    visual:`<span class="word">${a}</span>`,choices:choices(b,wrong),praise:`${a} – ${b}! They rhyme!`,audio:["en-word-"+a],praiseAudio:["en-word-"+a,"en-word-"+b,"en-praise"]};
 }
 function qSwara(){
   const idx = rand(SWARA.length); const [letter,word,emoji] = SWARA[idx];
@@ -192,16 +210,19 @@ function mastery(id){ const s=state.skills[id]; if(!s||!s.attempts) return "New 
 const BN_WORD_AUDIO={"মাছ":"bn-word-16","ফুল":"bn-word-13","আম":"bn-swara-1","কলম":"bn-word-0","বই":"bn-word-14","জাম":"bn-word-jam","পানি":"bn-word-pani","ভাত":"bn-word-15","নৌকা":"bn-word-11","পাখি":"bn-word-12","গরু":"bn-word-2","হাতি":"bn-word-21"};
 const BN_CLIPS={"bn-welcome": [0.0, 3.872], "bn-hint": [4.122, 3.736], "bn-num-1": [8.108, 0.69], "bn-num-10": [9.048, 0.963], "bn-num-11": [10.261, 0.736], "bn-num-12": [11.247, 0.781], "bn-num-13": [12.278, 0.599], "bn-num-14": [13.128, 0.781], "bn-num-15": [14.159, 0.736], "bn-num-16": [15.145, 0.645], "bn-num-17": [16.04, 0.918], "bn-num-18": [17.207, 0.736], "bn-num-19": [18.193, 0.781], "bn-num-2": [19.224, 0.872], "bn-num-20": [20.346, 0.918], "bn-num-3": [21.514, 0.599], "bn-num-4": [22.363, 0.645], "bn-num-5": [23.258, 0.736], "bn-num-6": [24.244, 0.645], "bn-num-7": [25.139, 0.781], "bn-num-8": [26.17, 0.69], "bn-num-9": [27.111, 1.736], "bn-praise": [29.096, 2.372], "bn-q-count": [31.718, 2.463], "bn-q-first": [34.432, 2.281], "bn-q-picture": [36.963, 3.236], "bn-swara-0": [40.449, 1.963], "bn-swara-1": [42.662, 1.645], "bn-swara-10": [44.556, 1.736], "bn-swara-2": [46.542, 1.781], "bn-swara-3": [48.574, 1.827], "bn-swara-4": [50.65, 1.736], "bn-swara-5": [52.636, 1.736], "bn-swara-6": [54.622, 1.781], "bn-swara-7": [56.653, 2.054], "bn-swara-8": [58.957, 2.054], "bn-swara-9": [61.261, 1.781], "bn-try": [63.292, 2.372], "bn-word-0": [65.914, 0.736], "bn-word-1": [66.9, 0.918], "bn-word-10": [68.068, 1.099], "bn-word-11": [69.417, 1.008], "bn-word-12": [70.676, 0.69], "bn-word-13": [71.616, 0.645], "bn-word-14": [72.511, 0.781], "bn-word-15": [73.542, 0.918], "bn-word-16": [74.71, 1.008], "bn-word-17": [75.968, 0.781], "bn-word-18": [76.999, 0.827], "bn-word-19": [78.076, 0.872], "bn-word-2": [79.198, 0.781], "bn-word-20": [80.229, 0.872], "bn-word-21": [81.352, 0.736], "bn-word-3": [82.337, 0.872], "bn-word-4": [83.459, 0.827], "bn-word-5": [84.536, 0.736], "bn-word-6": [85.522, 1.19], "bn-word-7": [86.962, 0.781], "bn-word-8": [87.994, 0.781], "bn-word-9": [89.025, 0.645], "bn-word-jam": [89.92, 0.963], "bn-word-pani": [91.133, 0.645]};
 let bnPlayer=null, bnTimer=null;
+const EN_CLIPS={"en-build": [0.0, 4.145], "en-hint": [4.395, 3.963], "en-match": [8.608, 3.69], "en-praise": [12.548, 2.463], "en-sight-am": [15.261, 0.69], "en-sight-and": [16.202, 1.099], "en-sight-at": [17.551, 0.963], "en-sight-can": [18.764, 0.872], "en-sight-go": [19.886, 0.736], "en-sight-he": [20.872, 0.554], "en-sight-i": [21.676, 0.69], "en-sight-in": [22.616, 0.69], "en-sight-is": [23.557, 1.054], "en-sight-it": [24.861, 0.554], "en-sight-like": [25.665, 0.827], "en-sight-my": [26.741, 1.19], "en-sight-no": [28.182, 2.509], "en-sight-on": [30.94, 0.827], "en-sight-see": [32.017, 1.69], "en-sight-she": [33.957, 0.781], "en-sight-the": [34.988, 1.918], "en-sight-we": [37.156, 1.008], "en-sight-yes": [38.414, 0.872], "en-sight-you": [39.536, 0.554], "en-sound-a": [40.34, 0.918], "en-sound-b": [41.508, 0.69], "en-sound-c": [42.448, 0.599], "en-sound-d": [43.298, 0.918], "en-sound-e": [44.465, 0.599], "en-sound-f": [45.315, 1.372], "en-sound-g": [46.937, 0.781], "en-sound-h": [47.968, 0.554], "en-sound-i": [48.772, 1.19], "en-sound-j": [50.212, 0.918], "en-sound-k": [51.38, 0.554], "en-sound-l": [52.184, 1.736], "en-sound-m": [54.17, 1.054], "en-sound-n": [55.474, 1.327], "en-sound-o": [57.05, 0.645], "en-sound-p": [57.945, 0.554], "en-sound-q": [58.749, 0.781], "en-sound-r": [59.78, 1.463], "en-sound-s": [61.494, 1.281], "en-sound-t": [63.025, 0.599], "en-sound-u": [63.874, 2.19], "en-sound-v": [66.315, 1.599], "en-sound-w": [68.164, 2.099], "en-sound-x": [70.513, 1.099], "en-sound-y": [71.863, 0.872], "en-sound-z": [72.985, 2.372], "en-trace": [75.607, 2.736], "en-try": [78.593, 3.509], "en-welcome-en": [82.351, 3.236], "en-welcome-ma": [85.837, 3.418], "en-word-ant": [89.505, 0.736], "en-word-apple": [90.49, 0.645], "en-word-ball": [91.385, 0.872], "en-word-banana": [92.507, 1.008], "en-word-bed": [93.766, 0.827], "en-word-bee": [94.843, 0.736], "en-word-big": [95.828, 1.008], "en-word-bird": [97.087, 0.781], "en-word-book": [98.118, 0.918], "en-word-box": [99.286, 0.963], "en-word-bus": [100.499, 0.918], "en-word-cake": [101.666, 0.736], "en-word-cat": [102.652, 0.781], "en-word-chair": [103.683, 0.781], "en-word-chick": [104.715, 0.69], "en-word-cow": [105.655, 0.827], "en-word-cup": [106.732, 0.645], "en-word-dog": [107.627, 0.781], "en-word-duck": [108.658, 0.827], "en-word-egg": [109.734, 0.645], "en-word-elephant": [110.629, 0.918], "en-word-fish": [111.797, 0.69], "en-word-fox": [112.737, 0.872], "en-word-frog": [113.859, 1.19], "en-word-fun": [115.3, 0.781], "en-word-goat": [116.331, 0.781], "en-word-hat": [117.362, 0.69], "en-word-hen": [118.303, 0.554], "en-word-jam": [119.107, 1.008], "en-word-kite": [120.365, 0.736], "en-word-lion": [121.351, 0.963], "en-word-mango": [122.564, 2.054], "en-word-map": [124.868, 0.963], "en-word-moon": [126.081, 1.19], "en-word-net": [127.521, 0.872], "en-word-nose": [128.643, 0.963], "en-word-orange": [129.856, 0.872], "en-word-pen": [130.978, 0.736], "en-word-pig": [131.964, 0.918], "en-word-queen": [133.132, 0.963], "en-word-rain": [134.345, 0.872], "en-word-ring": [135.467, 0.736], "en-word-ship": [136.453, 0.599], "en-word-snake": [137.302, 0.872], "en-word-spoon": [138.424, 1.099], "en-word-sun": [139.774, 0.781], "en-word-three": [140.805, 0.599], "en-word-thumb": [141.654, 0.69], "en-word-tiger": [142.595, 0.827], "en-word-top": [143.671, 0.69], "en-word-tree": [144.612, 0.781], "en-word-umbrella": [145.643, 0.918], "en-word-van": [146.811, 0.827], "en-word-water": [147.887, 0.872], "en-word-yak": [149.009, 0.827], "en-word-zebra": [150.086, 0.872]};
 function playBn(keys){
   if(!state.sound || typeof Audio==="undefined") return false;
-  const list=(keys||[]).filter((k)=>BN_CLIPS[k]);
+  const clips=(keys&&keys[0]&&keys[0].startsWith("en-"))?EN_CLIPS:BN_CLIPS;
+  const file=(clips===EN_CLIPS)?"assets/audio/en-voice.mp3":"assets/audio/bn-voice.mp3";
+  const list=(keys||[]).filter((k)=>clips[k]);
   if(!list.length) return false;
-  if(!bnPlayer){ bnPlayer=new Audio("assets/audio/bn-voice.mp3"); bnPlayer.preload="auto"; }
+  if(!bnPlayer || !bnPlayer.src.endsWith(file)){ bnPlayer=new Audio(file); bnPlayer.preload="auto"; }
   clearTimeout(bnTimer);
   let i=0;
   const step=()=>{
     if(i>=list.length){ bnPlayer.pause(); return; }
-    const [start,dur]=BN_CLIPS[list[i++]];
+    const [start,dur]=clips[list[i++]];
     bnPlayer.currentTime=start;
     bnPlayer.play().catch(()=>{});
     bnTimer=setTimeout(step,(dur+0.18)*1000);
@@ -210,7 +231,7 @@ function playBn(keys){
   return true;
 }
 function speak(text,lang,audioKeys){
-  if(lang==="bn" && audioKeys && playBn(audioKeys)) return;
+  if(audioKeys && audioKeys.length && playBn(audioKeys)) return;
   if(!state.sound || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
@@ -310,19 +331,210 @@ function openSubject(sub,fromHistory){ currentSubject=sub;
     b.addEventListener("click",()=>startGame([{subject:sub,skill}],5,skill.title));
     $("#skillList").appendChild(b);
   }
-  if(!fromHistory){ if(sub==="bangla") playBn(["bn-welcome"]); else speak(`${s.name}! Pick a game.`,"en"); }
+  if(!fromHistory){ playBn([sub==="bangla"?"bn-welcome":sub==="english"?"en-welcome-en":"en-welcome-ma"]); }
   show("subject",{push:!fromHistory});
 }
 
+
+/* ---------- interactive activities: match / build (drag) / trace ---------- */
+function qEnMatch(){ const items=sample(EN_WORDS,3);
+  return {type:"match",prompt:"Match the picture with its word!",say:"Match the pairs!",lang:"en",audio:["en-match"],
+    pairs:items.map((x)=>[x.e,x.w]),praise:"All matched! Super!",praiseAudio:["en-praise"],visual:"<span>🃏</span>",choices:[]};}
+function qBnMatch(){ const idxs=shuffle(BANJAN.map((_,i)=>i)).slice(0,3);
+  return {type:"match",prompt:"ছবির সঙ্গে বর্ণ মেলাও!",say:"মিল খুঁজি!",lang:"bn",audio:["bn-q-picture"],
+    pairs:idxs.map((i)=>[BANJAN[i][2]+" "+BANJAN[i][1],BANJAN[i][0]]),praise:"সব মিলে গেছে! দারুণ!",praiseAudio:["bn-praise"],visual:"<span>🃏</span>",choices:[]};}
+function qMaMatch(){ const ns=sample([2,3,4,5,6,7,8,9],3), obj=pick(OBJECTS);
+  return {type:"match",prompt:"Match the number with the pictures!",say:"Match the pairs!",lang:"en",audio:["en-match"],
+    pairs:ns.map((n)=>[obj.repeat(n),String(n)]),praise:"All matched! Super counting!",praiseAudio:["en-praise"],visual:"<span>🃏</span>",choices:[]};}
+function qEnBuild(){ const w=pick(CVC), item=EN_WORDS.find((x)=>x.w===w);
+  return {type:"build",prompt:`Build the word: ${w}`,say:`Build the word ${w}.`,lang:"en",audio:["en-build","en-word-"+w],
+    tiles:w.split(""),visual:`<span>${item?item.e:"🧱"}</span>`,praise:`You built ${w}!`,praiseAudio:["en-word-"+w,"en-praise"],choices:[]};}
+function qBnBuild(){ const start=1+rand(12), seq=[start,start+1,start+2,start+3];
+  return {type:"build",prompt:"সংখ্যাগুলো ক্রমে সাজাও",say:"সংখ্যা সাজাই",lang:"bn",audio:["bn-q-count"],
+    tiles:seq.map(toBn),visual:"<span>🧱</span>",praise:"ঠিক ক্রমে সাজিয়েছো!",praiseAudio:["bn-praise"],choices:[]};}
+function qMaBuild(){ const start=1+rand(30), seq=[start,start+1,start+2,start+3];
+  return {type:"build",prompt:"Drag the numbers in order!",say:"Order the numbers!",lang:"en",audio:["en-build"],
+    tiles:seq.map(String),visual:"<span>🧱</span>",praise:"Perfect order!",praiseAudio:["en-praise"],choices:[]};}
+function qEnTrace(){ const l=pick("abcdefghijklmnopqrstuvwxyz".split(""));
+  return {type:"trace",prompt:`Trace the letter ${l.toUpperCase()} ${l}`,say:`Trace the letter ${l}.`,lang:"en",audio:["en-trace","en-sound-"+l],
+    char:l.toUpperCase()+l,visual:"<span>✏️</span>",praise:`Beautiful ${l}!`,praiseAudio:["en-sound-"+l,"en-praise"],choices:[]};}
+function qBnTrace(){ const idx=rand(BANJAN.length);
+  return {type:"trace",prompt:`বর্ণটি আঁকো: ${BANJAN[idx][0]}`,say:"বর্ণ আঁকি",lang:"bn",audio:["bn-word-"+idx],
+    char:BANJAN[idx][0],visual:"<span>✏️</span>",praise:"খুব সুন্দর আঁকলে!",praiseAudio:["bn-praise"],choices:[]};}
+function qMaTrace(){ const n=1+rand(9);
+  return {type:"trace",prompt:`Trace the number ${n}`,say:`Trace the number ${n}.`,lang:"en",audio:["en-trace"],
+    char:String(n),visual:"<span>✏️</span>",praise:`Beautiful ${n}!`,praiseAudio:["en-praise"],choices:[]};}
+
+function praiseDelay(q){
+  const keys=q.praiseAudio||[];
+  let ms=0;
+  for(const k of keys){ const c=BN_CLIPS[k]||EN_CLIPS[k]; if(c) ms+=(c[1]+0.18)*1000; }
+  if(!ms) ms=Math.max(2200,(q.praise||"").length*90);
+  return Math.max(2400,ms+700);
+}
+function completeActivity(q,firstTry){
+  const slot=q._slot, st=skillStat(slot.skill.id);
+  const ps=session.perSkill[slot.skill.id]||(session.perSkill[slot.skill.id]={total:0,correct:0});
+  ps.total++; st.attempts++; session.correct++;
+  if(firstTry){ ps.correct++; st.correct++; session.firstTry++; }
+  beep(true); confetti();
+  $("#feedback").textContent="✅ "+q.praise; $("#tigoSay").textContent="🐯 "+q.praise;
+  $("#tigoSay").textContent="🐯 "+q.praise;
+  speak(q.praise,q.lang,q.praiseAudio);
+  session.index++;
+  setTimeout(nextQuestion,praiseDelay(q));
+}
+function renderMatch(q,box){
+  box.className="choices match-grid";
+  let selected=null, matched=0, mistakes=0;
+  const lefts=shuffle(q.pairs.map((p,i)=>({label:p[0],pair:i})));
+  const rights=shuffle(q.pairs.map((p,i)=>({label:p[1],pair:i})));
+  const mk=(item,side)=>{
+    const b=document.createElement("button"); b.className="choice match-card"; b.textContent=item.label;
+    b.setAttribute("aria-label",item.label);
+    b.addEventListener("click",()=>{
+      if(b.disabled) return;
+      if(!selected){ selected={b,item,side}; b.classList.add("picked"); return; }
+      if(selected.b===b){ b.classList.remove("picked"); selected=null; return; }
+      if(selected.side===side){ selected.b.classList.remove("picked"); selected={b,item,side}; b.classList.add("picked"); return; }
+      if(selected.item.pair===item.pair){
+        [selected.b,b].forEach((x)=>{x.classList.remove("picked");x.classList.add("correct");x.disabled=true;});
+        matched++; beep(true); selected=null;
+        if(matched===q.pairs.length) completeActivity(q,mistakes===0);
+      }else{
+        mistakes++; beep(false);
+        $("#tigoSay").textContent="🐯 "+(EXPLAIN[q._slot.skill.id]||"Try again, you can do it!");
+        [selected.b,b].forEach((x)=>x.classList.add("try-again"));
+        const s=selected; selected=null;
+        setTimeout(()=>[s.b,b].forEach((x)=>x.classList.remove("picked","try-again")),700);
+      }
+    });
+    return b;
+  };
+  const colL=document.createElement("div"), colR=document.createElement("div");
+  colL.className="match-col"; colR.className="match-col";
+  lefts.forEach((i)=>colL.appendChild(mk(i,"L")));
+  rights.forEach((i)=>colR.appendChild(mk(i,"R")));
+  box.append(colL,colR);
+}
+function renderBuild(q,box){
+  box.className="choices build-box";
+  let next=0, mistakes=0;
+  const slots=document.createElement("div"); slots.className="build-slots";
+  q.tiles.forEach(()=>{ const s=document.createElement("div"); s.className="build-slot"; s.textContent="·"; slots.appendChild(s); });
+  const tray=document.createElement("div"); tray.className="build-tray";
+  const place=(tile,btn)=>{
+    if(tile===q.tiles[next]){
+      slots.children[next].textContent=tile; slots.children[next].classList.add("filled");
+      btn.disabled=true; btn.classList.add("correct"); next++; beep(true);
+      if(next===q.tiles.length) completeActivity(q,mistakes===0);
+    }else{
+      mistakes++; beep(false); btn.classList.add("try-again");
+      $("#tigoSay").textContent="🐯 "+(EXPLAIN[q._slot.skill.id]||"Try the next tile!");
+      setTimeout(()=>btn.classList.remove("try-again"),700);
+    }
+  };
+  shuffle(q.tiles.map((t,i)=>({t,i}))).forEach(({t})=>{
+    const b=document.createElement("button"); b.className="choice tile"; b.textContent=t; b.draggable=true;
+    b.setAttribute("aria-label","Tile "+t);
+    b.addEventListener("click",()=>{ if(!b.disabled) place(t,b); });
+    b.addEventListener("dragstart",(e)=>e.dataTransfer.setData("text/plain",t));
+    tray.appendChild(b);
+  });
+  slots.addEventListener("dragover",(e)=>e.preventDefault());
+  slots.addEventListener("drop",(e)=>{
+    e.preventDefault(); const t=e.dataTransfer.getData("text/plain");
+    const btn=[...tray.children].find((x)=>!x.disabled&&x.textContent===t);
+    if(btn) place(t,btn);
+  });
+  box.append(slots,tray);
+}
+function renderTrace(q,box){
+  box.className="choices trace-box";
+  const wrap=document.createElement("div"); wrap.className="trace-wrap";
+  const guide=document.createElement("div"); guide.className="trace-guide"; guide.textContent=q.char;
+  const canvas=document.createElement("canvas"); canvas.width=520; canvas.height=360; canvas.className="trace-canvas";
+  canvas.setAttribute("aria-label","Tracing area for "+q.char);
+  const ctx=canvas.getContext("2d"); ctx.lineWidth=16; ctx.lineCap="round"; ctx.strokeStyle="#ff8a00";
+  let drawing=false,last=null,strokes=0,distance=0;
+  const pos=(e)=>{ const r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}; };
+  canvas.addEventListener("pointerdown",(e)=>{ drawing=true; last=pos(e); strokes++; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove",(e)=>{ if(!drawing) return; const p=pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+    distance+=Math.hypot(p.x-last.x,p.y-last.y); last=p; });
+  canvas.addEventListener("pointerup",()=>{ drawing=false; });
+  const done=document.createElement("button"); done.className="big-btn"; done.textContent="✅ I traced it!";
+  done.addEventListener("click",()=>{
+    if(distance<350){ $("#tigoSay").textContent="🐯 "+(EXPLAIN[q._slot.skill.id]||"Trace a little more!"); beep(false); return; }
+    done.disabled=true; completeActivity(q,strokes<=6);
+  });
+  const clear=document.createElement("button"); clear.className="big-btn secondary"; clear.textContent="🧽 Clear";
+  clear.addEventListener("click",()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); distance=0; strokes=0; });
+  wrap.append(guide,canvas);
+  box.append(wrap,clear,done);
+}
+
+const EXPLAIN={
+ "en-sounds":"Listen to the first sound of each picture word. Which one starts like the letter?",
+ "en-cvc":"Say each sound slowly, then push them together: c-a-t, cat!",
+ "en-sight":"Sight words are read in a flash. Look at all the letters.",
+ "en-digraph":"Two letters, one sound! sh, ch, th, ck, ng are sound friends.",
+ "en-rhyme":"Rhyming words end with the same sound, like cat and hat.",
+ "bn-swara":"শব্দটির প্রথম ধ্বনিটি শোনো — সেটাই স্বরবর্ণ।",
+ "bn-banjan":"শব্দটি ধীরে বলো, প্রথম বর্ণটাই উত্তর।",
+ "bn-words":"ছবিটা দেখো, তারপর শব্দটা পড়ে মেলাও।",
+ "bn-numbers":"একটা একটা করে আঙুল দিয়ে গুনো।",
+ "ma-count":"Touch each picture and count: 1, 2, 3…",
+ "ma-order":"Say the numbers in order and find the missing one.",
+ "ma-add":"Count all the pictures together to add.",
+ "ma-sub":"Count what is left after taking away.",
+ "ma-shape":"Look at the pattern: it repeats again and again.",
+ "en-match":"Tap a picture, then tap the word that names it.",
+ "en-build":"Drag the letters in order, or tap them one by one.",
+ "en-trace":"Follow the big letter slowly with your finger.",
+ "bn-match":"ছবিতে ট্যাপ করো, তারপর তার বর্ণে ট্যাপ করো।",
+ "bn-build":"সংখ্যাগুলো ছোট থেকে বড় ক্রমে সাজাও।",
+ "bn-trace":"বড় বর্ণটার ওপর ধীরে ধীরে আঙুল চালাও।",
+ "ma-match":"Count the pictures, then match the number.",
+ "ma-build":"Put the numbers in order, smallest first.",
+ "ma-trace":"Follow the big number slowly with your finger."};
+const HOME_TIP={
+ "en-sounds":"At home: play I-spy with first sounds at the table.",
+ "en-cvc":"At home: sound out 3-letter words on packets and signs.",
+ "en-sight":"At home: spot sight words in a storybook together.",
+ "en-digraph":"At home: hunt for sh/ch/th words around the house.",
+ "en-rhyme":"At home: sing rhymes and clap the rhyming words.",
+ "bn-swara":"বাড়িতে: দেয়ালে স্বরবর্ণের ছবি লাগিয়ে নাম বলুন।",
+ "bn-banjan":"বাড়িতে: জিনিসের নাম বলে প্রথম বর্ণ জিজ্ঞেস করুন।",
+ "bn-words":"বাড়িতে: ছবির বইয়ে শব্দ আঙুল দিয়ে দেখিয়ে পড়ুন।",
+ "bn-numbers":"বাড়িতে: সিঁড়ি বা চামচ গুনুন বাংলায়।",
+ "ma-count":"At home: count spoons, stairs and rickshaws together.",
+ "ma-order":"At home: say numbers to 50 and stop — what comes next?",
+ "ma-add":"At home: add mangoes or biscuits on a plate.",
+ "ma-sub":"At home: take biscuits away and count what is left.",
+ "ma-shape":"At home: find circles and squares around the room.",
+ "en-match":"At home: label 5 toys with word cards and match them.",
+ "en-build":"At home: build names with letter tiles or bottle caps.",
+ "en-trace":"At home: trace letters in sand, rice or on a foggy mirror.",
+ "bn-match":"বাড়িতে: বর্ণ কার্ড আর ছবি মেলানোর খেলা খেলুন।",
+ "bn-build":"বাড়িতে: সংখ্যা কার্ড ১–১০ ক্রমে সাজান।",
+ "bn-trace":"বাড়িতে: বালি বা চালের ওপর বর্ণ আঁকুন।",
+ "ma-match":"At home: match number cards to groups of buttons.",
+ "ma-build":"At home: line up number cards 1 to 10 in order.",
+ "ma-trace":"At home: trace numbers on paper with a thick crayon."};
+
 /* ---------- game engine ---------- */
 let session=null;
+function skillScore(id){ const s=state.skills[id]; if(!s||!s.attempts) return 0.5; return s.correct/s.attempts; }
+function weakestSkill(sub){ return [...SKILLS[sub]].sort((a,b)=>skillScore(a.id)-skillScore(b.id))[0]; }
 function startMission(){
-  const plan=["english","bangla","math"].map((sub)=>({subject:sub,skill:pick(SKILLS[sub])}));
+  const plan=["english","bangla","math"].map((sub)=>({subject:sub,skill:Math.random()<0.7?weakestSkill(sub):pick(SKILLS[sub])}));
   startGame(plan,6,"Today’s Mission",true);
 }
 function startTreasure(){
   const all=Object.entries(SKILLS).flatMap(([subject,skills])=>skills.map((skill)=>({subject,skill})));
-  startGame(shuffle(all).slice(0,4),8,"Treasure Hunt 💎",true);
+  startGame([...all].sort((a,b)=>skillScore(a.skill.id)-skillScore(b.skill.id)).slice(0,4),8,"Treasure Hunt 💎",true);
 }
 function startGame(plan,count,title,isQuest){
   session={plan,count,title,isQuest:!!isQuest,index:0,correct:0,firstTry:0,current:null,misses:0,perSkill:{}};
@@ -336,8 +548,13 @@ function nextQuestion(){
   $("#promptText").textContent=q.prompt;
   $("#visual").innerHTML=q.visual;
   $("#feedback").textContent="";
+  $("#tigoSay").textContent="🐯 "+(EXPLAIN[slot.skill.id]||"You can do it!");
   $("#dots").innerHTML=Array.from({length:session.count},(_,i)=>`<i class="${i<session.index?"done":i===session.index?"now":""}"></i>`).join("");
-  const box=$("#choices"); box.innerHTML=""; box.className="choices"+(q.choices.length<=2?" two":"");
+  const box=$("#choices"); box.innerHTML="";
+  if(q.type==="match"){ renderMatch(q,box); speak(q.say,q.lang,q.audio); return; }
+  if(q.type==="build"){ renderBuild(q,box); speak(q.say,q.lang,q.audio); return; }
+  if(q.type==="trace"){ renderTrace(q,box); speak(q.say,q.lang,q.audio); return; }
+  box.className="choices"+(q.choices.length<=2?" two":"");
   for(const c of q.choices){
     const b=document.createElement("button"); b.className="choice";
     b.innerHTML=c.label+(c.sub?`<small>${c.sub}</small>`:"");
@@ -358,17 +575,17 @@ function answer(btn,choice){
     session.correct++;
     if(session.misses===0){ session.firstTry++; ps.correct++; st.correct++; }
     btn.classList.add("correct"); beep(true);
-    $("#feedback").textContent="🎉 "+q.praise;
-    speak(q.praise,q.lang,q.praiseAudio||(q.lang==="bn"?["bn-praise"]:null));
+    $("#feedback").textContent="✅ "+q.praise; $("#tigoSay").textContent="🐯 "+q.praise;
+    speak(q.praise,q.lang,q.praiseAudio||[q.lang==="bn"?"bn-praise":"en-praise"]);
     $$("#choices .choice").forEach((b)=>b.disabled=true);
     session.index++;
-    setTimeout(nextQuestion,1350);
+    setTimeout(nextQuestion,praiseDelay(q));
   }else{
     session.misses++; beep(false);
     btn.classList.add("try-again"); btn.disabled=true;
-    if(session.misses===1){ $("#feedback").textContent=q.lang==="bn"?"💪 আবার চেষ্টা করো! শুনে দেখো।":"💪 Good try! Listen again and look carefully.";
-      if(q.lang==="bn") playBn(["bn-try"]); setTimeout(()=>speak(q.say,q.lang,q.audio),q.lang==="bn"?2600:0); }
-    else if(session.misses===2){ $("#feedback").textContent=q.lang==="bn"?"🐯 টিগো সাহায্য করছে — একটা ভুল উত্তর চলে গেছে!":"🐯 Tigo hint: one wrong answer disappeared!"; if(q.lang==="bn") playBn(["bn-hint"]);
+    if(session.misses===1){ $("#feedback").textContent=q.lang==="bn"?"❌ আবার চেষ্টা করো! শুনে দেখো।":"❌ Good try! Listen again and look carefully.";
+      playBn([q.lang==="bn"?"bn-try":"en-try"]); setTimeout(()=>speak(q.say,q.lang,q.audio),2600); }
+    else if(session.misses===2){ $("#tigoSay").textContent="🐯 "+(EXPLAIN[q._slot.skill.id]||""); $("#feedback").textContent=q.lang==="bn"?"🐯 টিগো সাহায্য করছে — একটা ভুল উত্তর চলে গেছে!":"🐯 Tigo hint: one wrong answer disappeared!"; playBn([q.lang==="bn"?"bn-hint":"en-hint"]);
       const wrong=$$("#choices .choice").find((b)=>!b.disabled && b!==btn && !b.classList.contains("correct"));
       // hide another wrong choice if present
       const buttons=$$("#choices .choice");
@@ -452,6 +669,14 @@ gateBtnEl.addEventListener("click",()=>{
     $("#parentDash").classList.remove("hidden"); renderDash(); }
   else { $("#gateMsg").textContent="Please try again."; newGate(); }
 });
+function recommendations(){
+  const all=Object.entries(SKILLS).flatMap(([sub,skills])=>skills.map((skill)=>({sub,skill,score:skillScore(skill.id),tried:!!(state.skills[skill.id]&&state.skills[skill.id].attempts)})));
+  const weak=all.filter((x)=>x.tried).sort((a,b)=>a.score-b.score).slice(0,2);
+  const fresh=all.filter((x)=>!x.tried).slice(0,1);
+  const items=[...weak.map((x)=>`<li><b>${x.skill.title}</b> (${SUBJECTS[x.sub].name}) — practise next. ${HOME_TIP[x.skill.id]}</li>`),
+    ...fresh.map((x)=>`<li><b>${x.skill.title}</b> (${SUBJECTS[x.sub].name}) — not tried yet, explore together.</li>`)];
+  return items.length?`<div class="dash-box recommend"><strong>🎯 Try next / বাসায় অনুশীলন</strong><ul>${items.join("")}</ul></div>`:"";
+}
 function renderDash(){
   const rows=Object.entries(SUBJECTS).map(([sub,s])=>{
     const skills=SKILLS[sub].map((sk)=>`<div class="dash-skill">${sk.icon} <b>${sk.title}</b> — <span class="badge">${mastery(sk.id)}</span><br><small>${CURRICULUM[sk.id][0]}: ${CURRICULUM[sk.id][1]}</small></div>`).join("");
@@ -460,6 +685,7 @@ function renderDash(){
   $("#dashSummary").innerHTML=`<h3>⭐ ${state.stars} stars • 🎨 ${state.stickers.length} stickers • 🎮 ${state.games} games finished</h3>
     <p>${state.lastPlayed?`Last played: ${new Date(state.lastPlayed).toLocaleString()}`:"No games played yet — start with Today’s Mission (about 10 minutes)."}</p>
     <div class="dash-grid">${rows}</div>
+    ${recommendations()}
     <p><b>How to read this:</b> Secure = at least 80% first-try correct in two separate sessions (min. 3 questions each). Practising = getting there. Needs help = play that game together and talk about the answers.</p>`;
 }
 $("#exportBtn").addEventListener("click",()=>{
