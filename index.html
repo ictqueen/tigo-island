@@ -8,7 +8,7 @@
 <title>Tigo Island — KG2 English, Bangla & Math Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -75,6 +75,13 @@
 
   <!-- GAME -->
   <section id="view-game" class="view">
+    <nav class="subject-tabs" id="subjectTabs" aria-label="Subjects"></nav>
+    <div class="game-layout">
+    <aside class="topic-sidebar card" aria-label="Topics">
+      <h3 id="sidebarTitle">Topics</h3>
+      <div id="topicList"></div>
+    </aside>
+    <div class="game-main">
     <div class="game-top">
       <button class="back-btn" id="quitGame">⬅️ Map</button>
       <div class="dots" id="dots" aria-label="Question progress"></div>
@@ -86,6 +93,8 @@
       <div class="choices" id="choices"></div>
       <p class="tigo-say" id="tigoSay" aria-live="polite"></p>
       <p class="feedback" id="feedback" aria-live="polite"></p>
+    </div>
+    </div>
     </div>
   </section>
 
@@ -143,6 +152,6 @@
 </main>
 
 <div id="confetti" aria-hidden="true"></div>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

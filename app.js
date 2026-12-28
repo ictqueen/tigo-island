@@ -577,6 +577,34 @@ function startTreasure(){
   const all=Object.entries(SKILLS).flatMap(([subject,skills])=>skills.map((skill)=>({subject,skill})));
   startGame([...all].sort((a,b)=>skillScore(a.skill.id)-skillScore(b.skill.id)).slice(0,4),8,"Treasure Hunt 💎",true);
 }
+function renderGameNav(slot){
+  currentSubject=slot.subject;
+  const tabs=$("#subjectTabs"); tabs.innerHTML="";
+  for(const [sub,s] of Object.entries(SUBJECTS)){
+    const b=document.createElement("button");
+    b.className="subject-tab "+sub+(sub===slot.subject?" active":"");
+    b.innerHTML=`<img src="${s.img}" alt=""><span>${s.emoji} ${s.name}</span><small>${s.bn}</small>`;
+    b.setAttribute("aria-label",s.name);
+    b.addEventListener("click",()=>{
+      if(sub===slot.subject) return;
+      const skill=weakestSkill(sub);
+      startGame([{subject:sub,skill}],5,skill.title);
+    });
+    tabs.appendChild(b);
+  }
+  $("#sidebarTitle").textContent=SUBJECTS[slot.subject].emoji+" "+SUBJECTS[slot.subject].name;
+  const list=$("#topicList"); list.innerHTML="";
+  for(const skill of SKILLS[slot.subject]){
+    const b=document.createElement("button");
+    b.className="topic-item"+(skill.id===slot.skill.id?" active":"");
+    b.innerHTML=`<span class="topic-ic">${skill.icon}</span><span><strong>${skill.title}</strong><small>${mastery(skill.id)}</small></span>`;
+    b.addEventListener("click",()=>{
+      if(skill.id===slot.skill.id) return;
+      startGame([{subject:slot.subject,skill}],5,skill.title);
+    });
+    list.appendChild(b);
+  }
+}
 function startGame(plan,count,title,isQuest){
   session={plan,count,title,isQuest:!!isQuest,index:0,correct:0,firstTry:0,current:null,misses:0,perSkill:{}};
   show("game"); nextQuestion();
@@ -584,6 +612,7 @@ function startGame(plan,count,title,isQuest){
 function nextQuestion(){
   if(session.index>=session.count) return finishGame();
   const slot=session.plan[session.index%session.plan.length];
+  renderGameNav(slot);
   const q=slot.skill.gen(); q._slot=slot;
   session.current=q; session.misses=0;
   $("#promptText").textContent=q.prompt;
