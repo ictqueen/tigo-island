@@ -102,28 +102,28 @@ function qInitialSound(){
   return {prompt:`Tap the picture that starts with “${letter}” — ${letter} for…?`,say:`Tap the picture that starts with the sound ${letter}.`,lang:"en",
     visual:`<span class="word">${letter.toUpperCase()} ${letter}</span>`,
     choices:shuffle([{label:wordImg(item.w),sub:item.w,correct:true},...sample(EN_WORDS.filter((x)=>x.w[0]!==letter),3).map((x)=>({label:wordImg(x.w),sub:x.w,correct:false}))]),
-    praise:`${letter} for ${item.w}! You heard it!`,audio:["en-sound-"+letter],praiseAudio:["en-sound-"+letter,"en-word-"+item.w,"en-praise"]};
+    praise:`${letter} for ${item.w}! You heard it!`,audio:["en-q-initial","en-sound-"+letter],praiseAudio:["en-sound-"+letter,"en-word-"+item.w,"en-praise"]};
 }
 function qCvc(){
   const w = pick(CVC), item = EN_WORDS.find((x)=>x.w===w);
   const wrong = sample(CVC,3,w);
   return {prompt:`Blend the sounds: ${w.split("").join(" – ")}. Which word is it?`,say:`Blend the sounds. ${w.split("").join(", ")}. Which word is it?`,lang:"en",
-    visual:wordImg(w,"big")||`<span>🔤</span>`,choices:choices(w,wrong),praise:`You blended ${w.split("").join("-")} — ${w}!`,audio:w.split("").map((c)=>"en-sound-"+c),praiseAudio:["en-word-"+w,"en-praise"]};
+    visual:wordImg(w,"big")||`<span class="word">${w.split("").join(" – ")}</span>`,choices:choices(w,wrong),praise:`You blended ${w.split("").join("-")} — ${w}!`,audio:["en-q-blend",...w.split("").map((c)=>"en-sound-"+c),"en-q-which-word"],praiseAudio:["en-word-"+w,"en-praise"]};
 }
 function qSight(){
   const w = pick(SIGHT);
   return {prompt:`Tap the word “${w}”`,say:`Tap the word ${w}.`,lang:"en",visual:`<span>👀</span>`,
-    choices:choices(w,sample(SIGHT,3,w)),praise:`Yes! That word is “${w}”.`,audio:["en-sight-"+w.toLowerCase()],praiseAudio:["en-sight-"+w.toLowerCase(),"en-praise"]};
+    choices:choices(w,sample(SIGHT,3,w)),praise:`Yes! That word is “${w}”.`,audio:["en-q-sight","en-sight-"+w.toLowerCase()],praiseAudio:["en-sight-"+w.toLowerCase(),"en-praise"]};
 }
 function qDigraph(){
   const item = pick(DIGRAPHS), others = ["sh","ch","th","ck","ng"].filter((d)=>d!==item.d);
   return {prompt:`${item.e} ${item.w} — which sound friends start this word?`,say:`${item.w}. Which sound friends?`,lang:"en",
-    visual:wordImg(item.w,"big"),choices:choices(item.d,sample(others,3)),praise:`${item.d} — ${item.w}! Great listening!`,audio:["en-word-"+item.w],praiseAudio:["en-word-"+item.w,"en-praise"]};
+    visual:wordImg(item.w,"big"),choices:choices(item.d,sample(others,3)),praise:`${item.d} — ${item.w}! Great listening!`,audio:["en-word-"+item.w,"en-q-digraph"],praiseAudio:["en-word-"+item.w,"en-praise"]};
 }
 function qRhyme(){
   const [a,b] = pick(RHYMES), wrong = sample(RHYMES.map((r)=>r[1]),3,b);
   return {prompt:`Which word rhymes with “${a}”?`,say:`Which word rhymes with ${a}?`,lang:"en",
-    visual:`<span class="word">${a}</span>`,choices:choices(b,wrong),praise:`${a} – ${b}! They rhyme!`,audio:["en-word-"+a],praiseAudio:["en-word-"+a,"en-word-"+b,"en-praise"]};
+    visual:`<span class="word">${a}</span>`,choices:choices(b,wrong),praise:`${a} – ${b}! They rhyme!`,audio:["en-q-rhyme","en-word-"+a],praiseAudio:["en-word-"+a,"en-word-"+b,"en-praise"]};
 }
 function qSwara(){
   const idx = rand(SWARA.length); const [letter,word,emoji] = SWARA[idx];
@@ -155,43 +155,43 @@ function qCount(){
   const wrong = shuffle([n+1,n-1,n+2,n-2].filter((x)=>x>0)).slice(0,3);
   return {prompt:`Count carefully. How many do you see?`,say:`Count carefully. How many do you see?`,lang:"en",
     visual:`<span class="objects">${obj.repeat(n)}</span>`,choices:choices(String(n),wrong.map(String)),
-    praise:`You counted ${n}! Super counting!`};
+    praise:`You counted ${n}! Super counting!`,audio:["en-q-count"],praiseAudio:["en-praise"]};
 }
 function qOrder(){
   const kind = pick(["after","before","between"]);
   if(kind==="between"){ const n=3+rand(44);
     return {prompt:`Which number comes between ${n} and ${n+2}?`,say:`Which number comes between ${n} and ${n+2}?`,lang:"en",
       visual:`<span class="equation">${n} &nbsp; ? &nbsp; ${n+2}</span>`,choices:choices(String(n+1),[String(n+3),String(n-1),String(n+11)]),
-      praise:`${n}, ${n+1}, ${n+2} — perfect order!`};}
+      praise:`${n}, ${n+1}, ${n+2} — perfect order!`,audio:["en-q-order"],praiseAudio:["en-praise"]};}
   const n = kind==="after" ? 2+rand(47) : 3+rand(47), ans = kind==="after"?n+1:n-1;
   return {prompt:`Which number comes ${kind} ${n}?`,say:`Which number comes ${kind} ${n}?`,lang:"en",
     visual:`<span class="equation">${kind==="after"?`${n} → ?`:`? → ${n}`}</span>`,
     choices:choices(String(ans),[String(ans+2),String(Math.max(1,ans-2)),String(ans+10)]),
-    praise:`Yes! ${ans} comes ${kind} ${n}.`};
+    praise:`Yes! ${ans} comes ${kind} ${n}.`,audio:["en-q-order"],praiseAudio:["en-praise"]};
 }
 function qAdd(){
   const a=2+rand(9), b=1+rand(Math.min(9,20-a)), obj=pick(OBJECTS);
   return {prompt:`Tigo has ${a}, then gets ${b} more. How many now?`,say:`${a} plus ${b}. How many now?`,lang:"en",
     visual:`<span class="objects">${obj.repeat(a)} ➕ ${obj.repeat(b)}</span><div class="equation">${a} + ${b} = ?</div>`,
-    choices:choices(String(a+b),[String(a+b+1),String(a+b-1),String(a+b+2)]),praise:`${a} + ${b} = ${a+b}! Brilliant!`};
+    choices:choices(String(a+b),[String(a+b+1),String(a+b-1),String(a+b+2)]),praise:`${a} + ${b} = ${a+b}! Brilliant!`,audio:["en-q-add"],praiseAudio:["en-praise"]};
 }
 function qSubtract(){
   const a=5+rand(14), b=1+rand(a-1), obj=pick(OBJECTS);
   return {prompt:`There are ${a}. Tigo eats ${b}. How many are left?`,say:`${a} take away ${b}. How many are left?`,lang:"en",
     visual:`<span class="objects">${obj.repeat(a)}</span><div class="equation">${a} − ${b} = ?</div>`,
-    choices:choices(String(a-b),[String(a-b+1),String(a-b+2),String(Math.max(0,a-b-1))]),praise:`${a} − ${b} = ${a-b}! You did it!`};
+    choices:choices(String(a-b),[String(a-b+1),String(a-b+2),String(Math.max(0,a-b-1))]),praise:`${a} − ${b} = ${a-b}! You did it!`,audio:["en-q-sub"],praiseAudio:["en-praise"]};
 }
 function qShapePattern(){
   if(Math.random()<0.5){ const s=pick(SHAPES);
     return {prompt:`Tap the ${s.n}`,say:`Tap the ${s.n}.`,lang:"en",visual:`<span>👀</span>`,
       choices:shuffle([{label:s.e,sub:s.n,correct:true},...sample(SHAPES.filter((x)=>x.n!==s.n),3).map((x)=>({label:x.e,sub:x.n,correct:false}))]),
-      praise:`Yes, that is a ${s.n}!`};}
+      praise:`Yes, that is a ${s.n}!`,audio:["en-q-shape"],praiseAudio:["en-praise"]};}
   const [x,y]=sample(["🔴","🔵","🟡","🟢","⭐","❤️"],2);
   const seq=[x,y,x,y,x];
   return {prompt:`What comes next in the pattern?`,say:`What comes next in the pattern?`,lang:"en",
     visual:`<span class="objects">${seq.join(" ")} ❓</span>`,
     choices:shuffle([{label:y,correct:true},{label:x,correct:false},{label:"🟣",correct:false},{label:"🟠",correct:false}]),
-    praise:`The pattern continues — great spotting!`};
+    praise:`The pattern continues — great spotting!`,audio:["en-q-pattern"],praiseAudio:["en-praise"]};
 }
 
 /* ---------- state ---------- */
@@ -212,7 +212,7 @@ function mastery(id){ const s=state.skills[id]; if(!s||!s.attempts) return "New 
 const BN_WORD_AUDIO={"মাছ":"bn-word-16","ফুল":"bn-word-13","আম":"bn-swara-1","কলম":"bn-word-0","বই":"bn-word-14","জাম":"bn-word-jam","পানি":"bn-word-pani","ভাত":"bn-word-15","নৌকা":"bn-word-11","পাখি":"bn-word-12","গরু":"bn-word-2","হাতি":"bn-word-21"};
 const BN_CLIPS={"bn-welcome": [0.0, 3.872], "bn-hint": [4.122, 3.736], "bn-num-1": [8.108, 0.69], "bn-num-10": [9.048, 0.963], "bn-num-11": [10.261, 0.736], "bn-num-12": [11.247, 0.781], "bn-num-13": [12.278, 0.599], "bn-num-14": [13.128, 0.781], "bn-num-15": [14.159, 0.736], "bn-num-16": [15.145, 0.645], "bn-num-17": [16.04, 0.918], "bn-num-18": [17.207, 0.736], "bn-num-19": [18.193, 0.781], "bn-num-2": [19.224, 0.872], "bn-num-20": [20.346, 0.918], "bn-num-3": [21.514, 0.599], "bn-num-4": [22.363, 0.645], "bn-num-5": [23.258, 0.736], "bn-num-6": [24.244, 0.645], "bn-num-7": [25.139, 0.781], "bn-num-8": [26.17, 0.69], "bn-num-9": [27.111, 1.736], "bn-praise": [29.096, 2.372], "bn-q-count": [31.718, 2.463], "bn-q-first": [34.432, 2.281], "bn-q-picture": [36.963, 3.236], "bn-swara-0": [40.449, 1.963], "bn-swara-1": [42.662, 1.645], "bn-swara-10": [44.556, 1.736], "bn-swara-2": [46.542, 1.781], "bn-swara-3": [48.574, 1.827], "bn-swara-4": [50.65, 1.736], "bn-swara-5": [52.636, 1.736], "bn-swara-6": [54.622, 1.781], "bn-swara-7": [56.653, 2.054], "bn-swara-8": [58.957, 2.054], "bn-swara-9": [61.261, 1.781], "bn-try": [63.292, 2.372], "bn-word-0": [65.914, 0.736], "bn-word-1": [66.9, 0.918], "bn-word-10": [68.068, 1.099], "bn-word-11": [69.417, 1.008], "bn-word-12": [70.676, 0.69], "bn-word-13": [71.616, 0.645], "bn-word-14": [72.511, 0.781], "bn-word-15": [73.542, 0.918], "bn-word-16": [74.71, 1.008], "bn-word-17": [75.968, 0.781], "bn-word-18": [76.999, 0.827], "bn-word-19": [78.076, 0.872], "bn-word-2": [79.198, 0.781], "bn-word-20": [80.229, 0.872], "bn-word-21": [81.352, 0.736], "bn-word-3": [82.337, 0.872], "bn-word-4": [83.459, 0.827], "bn-word-5": [84.536, 0.736], "bn-word-6": [85.522, 1.19], "bn-word-7": [86.962, 0.781], "bn-word-8": [87.994, 0.781], "bn-word-9": [89.025, 0.645], "bn-word-jam": [89.92, 0.963], "bn-word-pani": [91.133, 0.645]};
 let bnPlayer=null, bnTimer=null;
-const EN_CLIPS={"en-build": [0.0, 4.145], "en-hint": [4.395, 3.963], "en-match": [8.608, 3.69], "en-praise": [12.548, 2.463], "en-sight-am": [15.261, 0.69], "en-sight-and": [16.202, 1.099], "en-sight-at": [17.551, 0.963], "en-sight-can": [18.764, 0.872], "en-sight-go": [19.886, 0.736], "en-sight-he": [20.872, 0.554], "en-sight-i": [21.676, 0.69], "en-sight-in": [22.616, 0.69], "en-sight-is": [23.557, 1.054], "en-sight-it": [24.861, 0.554], "en-sight-like": [25.665, 0.827], "en-sight-my": [26.741, 1.19], "en-sight-no": [28.182, 2.509], "en-sight-on": [30.94, 0.827], "en-sight-see": [32.017, 1.69], "en-sight-she": [33.957, 0.781], "en-sight-the": [34.988, 1.918], "en-sight-we": [37.156, 1.008], "en-sight-yes": [38.414, 0.872], "en-sight-you": [39.536, 0.554], "en-sound-a": [40.34, 0.918], "en-sound-b": [41.508, 0.69], "en-sound-c": [42.448, 0.599], "en-sound-d": [43.298, 0.918], "en-sound-e": [44.465, 0.599], "en-sound-f": [45.315, 1.372], "en-sound-g": [46.937, 0.781], "en-sound-h": [47.968, 0.554], "en-sound-i": [48.772, 1.19], "en-sound-j": [50.212, 0.918], "en-sound-k": [51.38, 0.554], "en-sound-l": [52.184, 1.736], "en-sound-m": [54.17, 1.054], "en-sound-n": [55.474, 1.327], "en-sound-o": [57.05, 0.645], "en-sound-p": [57.945, 0.554], "en-sound-q": [58.749, 0.781], "en-sound-r": [59.78, 1.463], "en-sound-s": [61.494, 1.281], "en-sound-t": [63.025, 0.599], "en-sound-u": [63.874, 2.19], "en-sound-v": [66.315, 1.599], "en-sound-w": [68.164, 2.099], "en-sound-x": [70.513, 1.099], "en-sound-y": [71.863, 0.872], "en-sound-z": [72.985, 2.372], "en-trace": [75.607, 2.736], "en-try": [78.593, 3.509], "en-welcome-en": [82.351, 3.236], "en-welcome-ma": [85.837, 3.418], "en-word-ant": [89.505, 0.736], "en-word-apple": [90.49, 0.645], "en-word-ball": [91.385, 0.872], "en-word-banana": [92.507, 1.008], "en-word-bed": [93.766, 0.827], "en-word-bee": [94.843, 0.736], "en-word-big": [95.828, 1.008], "en-word-bird": [97.087, 0.781], "en-word-book": [98.118, 0.918], "en-word-box": [99.286, 0.963], "en-word-bus": [100.499, 0.918], "en-word-cake": [101.666, 0.736], "en-word-cat": [102.652, 0.781], "en-word-chair": [103.683, 0.781], "en-word-chick": [104.715, 0.69], "en-word-cow": [105.655, 0.827], "en-word-cup": [106.732, 0.645], "en-word-dog": [107.627, 0.781], "en-word-duck": [108.658, 0.827], "en-word-egg": [109.734, 0.645], "en-word-elephant": [110.629, 0.918], "en-word-fish": [111.797, 0.69], "en-word-fox": [112.737, 0.872], "en-word-frog": [113.859, 1.19], "en-word-fun": [115.3, 0.781], "en-word-goat": [116.331, 0.781], "en-word-hat": [117.362, 0.69], "en-word-hen": [118.303, 0.554], "en-word-jam": [119.107, 1.008], "en-word-kite": [120.365, 0.736], "en-word-lion": [121.351, 0.963], "en-word-mango": [122.564, 2.054], "en-word-map": [124.868, 0.963], "en-word-moon": [126.081, 1.19], "en-word-net": [127.521, 0.872], "en-word-nose": [128.643, 0.963], "en-word-orange": [129.856, 0.872], "en-word-pen": [130.978, 0.736], "en-word-pig": [131.964, 0.918], "en-word-queen": [133.132, 0.963], "en-word-rain": [134.345, 0.872], "en-word-ring": [135.467, 0.736], "en-word-ship": [136.453, 0.599], "en-word-snake": [137.302, 0.872], "en-word-spoon": [138.424, 1.099], "en-word-sun": [139.774, 0.781], "en-word-three": [140.805, 0.599], "en-word-thumb": [141.654, 0.69], "en-word-tiger": [142.595, 0.827], "en-word-top": [143.671, 0.69], "en-word-tree": [144.612, 0.781], "en-word-umbrella": [145.643, 0.918], "en-word-van": [146.811, 0.827], "en-word-water": [147.887, 0.872], "en-word-yak": [149.009, 0.827], "en-word-zebra": [150.086, 0.872]};
+const EN_CLIPS={"en-build": [0, 4.145], "en-hint": [4.395, 3.963], "en-match": [8.608, 3.69], "en-praise": [12.548, 2.463], "en-q-add": [15.261, 2.596], "en-q-blend": [18.107, 2.078], "en-q-count": [20.435, 2.831], "en-q-digraph": [23.516, 3.396], "en-q-initial": [27.161, 3.443], "en-q-order": [30.854, 3.16], "en-q-pattern": [34.264, 3.113], "en-q-rhyme": [37.627, 3.349], "en-q-shape": [41.226, 3.066], "en-q-sight": [44.542, 1.607], "en-q-sub": [46.4, 3.066], "en-q-which-word": [49.716, 2.031], "en-sight-am": [51.997, 0.69], "en-sight-and": [52.937, 1.099], "en-sight-at": [54.286, 0.963], "en-sight-can": [55.499, 0.872], "en-sight-go": [56.622, 0.736], "en-sight-he": [57.607, 0.554], "en-sight-i": [58.411, 0.69], "en-sight-in": [59.352, 0.69], "en-sight-is": [60.292, 1.054], "en-sight-it": [61.596, 0.554], "en-sight-like": [62.4, 0.827], "en-sight-my": [63.477, 1.19], "en-sight-no": [64.917, 2.509], "en-sight-on": [67.675, 0.827], "en-sight-see": [68.752, 1.69], "en-sight-she": [70.692, 0.781], "en-sight-the": [71.724, 1.918], "en-sight-we": [73.891, 1.008], "en-sight-yes": [75.15, 0.872], "en-sight-you": [76.272, 0.554], "en-sound-a": [77.076, 0.918], "en-sound-b": [78.243, 0.69], "en-sound-c": [79.184, 0.599], "en-sound-d": [80.033, 0.918], "en-sound-e": [81.201, 0.599], "en-sound-f": [82.05, 1.372], "en-sound-g": [83.672, 0.781], "en-sound-h": [84.703, 0.554], "en-sound-i": [85.507, 1.19], "en-sound-j": [86.948, 0.918], "en-sound-k": [88.115, 0.554], "en-sound-l": [88.919, 1.736], "en-sound-m": [90.905, 1.054], "en-sound-n": [92.209, 1.327], "en-sound-o": [93.786, 0.645], "en-sound-p": [94.681, 0.554], "en-sound-q": [95.485, 0.781], "en-sound-r": [96.516, 1.463], "en-sound-s": [98.229, 1.281], "en-sound-t": [99.76, 0.599], "en-sound-u": [100.61, 2.19], "en-sound-v": [103.05, 1.599], "en-sound-w": [104.899, 2.099], "en-sound-x": [107.249, 1.099], "en-sound-y": [108.598, 0.872], "en-sound-z": [109.72, 2.372], "en-trace": [112.342, 2.736], "en-try": [115.328, 3.509], "en-welcome-en": [119.087, 3.236], "en-welcome-ma": [122.572, 3.418], "en-word-ant": [126.24, 0.736], "en-word-apple": [127.226, 0.645], "en-word-ball": [128.121, 0.872], "en-word-banana": [129.243, 1.008], "en-word-bed": [130.501, 0.827], "en-word-bee": [131.578, 0.736], "en-word-big": [132.564, 1.008], "en-word-bird": [133.822, 0.781], "en-word-book": [134.854, 0.918], "en-word-box": [136.021, 0.963], "en-word-bus": [137.234, 0.918], "en-word-cake": [138.402, 0.736], "en-word-cat": [139.388, 0.781], "en-word-chair": [140.419, 0.781], "en-word-chick": [141.45, 0.69], "en-word-cow": [142.39, 0.827], "en-word-cup": [143.467, 0.645], "en-word-dog": [144.362, 0.781], "en-word-duck": [145.393, 0.827], "en-word-egg": [146.47, 0.645], "en-word-elephant": [147.365, 0.918], "en-word-fish": [148.532, 0.69], "en-word-fox": [149.473, 0.872], "en-word-frog": [150.595, 1.19], "en-word-fun": [152.035, 0.781], "en-word-goat": [153.066, 0.781], "en-word-hat": [154.098, 0.69], "en-word-hen": [155.038, 0.554], "en-word-jam": [155.842, 1.008], "en-word-kite": [157.1, 0.736], "en-word-lion": [158.086, 0.963], "en-word-mango": [159.299, 2.054], "en-word-map": [161.603, 0.963], "en-word-moon": [162.816, 1.19], "en-word-net": [164.257, 0.872], "en-word-nose": [165.379, 0.963], "en-word-orange": [166.592, 0.872], "en-word-pen": [167.714, 0.736], "en-word-pig": [168.7, 0.918], "en-word-queen": [169.867, 0.963], "en-word-rain": [171.08, 0.872], "en-word-ring": [172.202, 0.736], "en-word-ship": [173.188, 0.599], "en-word-snake": [174.038, 0.872], "en-word-spoon": [175.16, 1.099], "en-word-sun": [176.509, 0.781], "en-word-three": [177.54, 0.599], "en-word-thumb": [178.39, 0.69], "en-word-tiger": [179.33, 0.827], "en-word-top": [180.407, 0.69], "en-word-tree": [181.347, 0.781], "en-word-umbrella": [182.378, 0.918], "en-word-van": [183.546, 0.827], "en-word-water": [184.623, 0.872], "en-word-yak": [185.745, 0.827], "en-word-zebra": [186.821, 0.872]};
 function playBn(keys){
   if(!state.sound || typeof Audio==="undefined") return false;
   const clips=(keys&&keys[0]&&keys[0].startsWith("en-"))?EN_CLIPS:BN_CLIPS;
