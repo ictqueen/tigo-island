@@ -216,7 +216,7 @@ const EN_CLIPS={"en-build": [0, 4.145], "en-hint": [4.395, 3.963], "en-match": [
 function playBn(keys){
   if(!state.sound || typeof Audio==="undefined") return false;
   const clips=(keys&&keys[0]&&keys[0].startsWith("en-"))?EN_CLIPS:BN_CLIPS;
-  const file=(clips===EN_CLIPS)?"assets/audio/en-voice.mp3":"assets/audio/bn-voice.mp3";
+  const file=(clips===EN_CLIPS)?"assets/audio/en-voice.mp3?v=16":"assets/audio/bn-voice.mp3?v=16";
   const list=(keys||[]).filter((k)=>clips[k]);
   if(!list.length) return false;
   if(!bnPlayer || !bnPlayer.src.endsWith(file)){ bnPlayer=new Audio(file); bnPlayer.preload="auto"; }
