@@ -1,5 +1,5 @@
-const CACHE = "tigo-island-kg2-v8";
-const ASSETS = ["./", "index.html", "styles.css?v=8", "app.js?v=8", "manifest.webmanifest", "assets/tigo-hero.jpg", "assets/island-english.jpg", "assets/island-bangla.jpg", "assets/island-math.jpg", "assets/island-map.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/favicon.png", "assets/audio/bn-voice.mp3", "assets/audio/en-voice.mp3"];
+const CACHE = "tigo-island-kg2-v9";
+const ASSETS = ["./", "index.html", "styles.css?v=9", "app.js?v=9", "manifest.webmanifest", "assets/tigo-hero.jpg", "assets/island-english.jpg", "assets/island-bangla.jpg", "assets/island-math.jpg", "assets/island-map.jpg", "assets/icon-192.png", "assets/icon-512.png", "assets/favicon.png", "assets/audio/bn-voice.mp3", "assets/audio/en-voice.mp3"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

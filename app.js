@@ -48,10 +48,8 @@ const CURRICULUM={
  "ma-shape":["Mathematics","Name shapes and continue patterns"],
  "en-match":["Communication, Language & Literacy","Match pictures to written words"],
  "en-build":["Communication, Language & Literacy","Spell simple words letter by letter"],
- "en-trace":["Physical Development / Literacy","Form letters with finger tracing"],
  "bn-match":["বাংলা ভাষা","বর্ণ ও ছবির মিল খোঁজা"],
  "bn-build":["বাংলা ভাষা ও গণিত","বাংলা সংখ্যা ক্রমানুসারে সাজানো"],
- "bn-trace":["বাংলা ভাষা","আঙুল দিয়ে বাংলা বর্ণ আঁকা"],
  "ma-match":["Mathematics","Match numerals to quantities"],
  "ma-build":["Mathematics","Order numbers in sequence"],
  "ma-trace":["Mathematics","Form numerals with finger tracing"]};
@@ -68,8 +66,7 @@ const SKILLS = {
     {id:"en-digraph",icon:"🤝",title:"Sound Friends",sub:"sh, ch, th, ck, ng",gen:qDigraph},
     {id:"en-rhyme",icon:"🎵",title:"Rhyming Words",sub:"cat – hat, sun – fun",gen:qRhyme},
     {id:"en-match",icon:"🃏",title:"Match the Pairs",sub:"Picture + word friends",gen:qEnMatch},
-    {id:"en-build",icon:"🧱",title:"Build the Word",sub:"Drag letters to spell",gen:qEnBuild},
-    {id:"en-trace",icon:"✏️",title:"Trace the Letter",sub:"Draw with your finger",gen:qEnTrace}
+    {id:"en-build",icon:"🧱",title:"Build the Word",sub:"Drag letters to spell",gen:qEnBuild}
   ],
   bangla:[
     {id:"bn-swara",icon:"অ",title:"স্বরবর্ণ",sub:"অ আ ই ঈ — শোনো আর ট্যাপ করো",gen:qSwara},
@@ -77,8 +74,7 @@ const SKILLS = {
     {id:"bn-words",icon:"🐟",title:"ছবি ও শব্দ",sub:"মাছ, ফুল, আম, কলম",gen:qBnWord},
     {id:"bn-numbers",icon:"১২",title:"বাংলা সংখ্যা",sub:"১ থেকে ২০ পর্যন্ত গুনি",gen:qBnNumber},
     {id:"bn-match",icon:"🃏",title:"মিল খুঁজি",sub:"বর্ণ আর ছবি মেলাও",gen:qBnMatch},
-    {id:"bn-build",icon:"🧱",title:"সংখ্যা সাজাই",sub:"১ ২ ৩ ক্রমে সাজাও",gen:qBnBuild},
-    {id:"bn-trace",icon:"✏️",title:"বর্ণ আঁকি",sub:"আঙুল দিয়ে বর্ণ আঁকো",gen:qBnTrace}
+    {id:"bn-build",icon:"🧱",title:"সংখ্যা সাজাই",sub:"১ ২ ৩ ক্রমে সাজাও",gen:qBnBuild}
   ],
   math:[
     {id:"ma-count",icon:"🍎",title:"Count with Tigo",sub:"Tap how many you see",gen:qCount},
@@ -87,8 +83,7 @@ const SKILLS = {
     {id:"ma-sub",icon:"➖",title:"Take Away",sub:"Subtract within 20",gen:qSubtract},
     {id:"ma-shape",icon:"🔺",title:"Shapes & Patterns",sub:"What comes next?",gen:qShapePattern},
     {id:"ma-match",icon:"🃏",title:"Number Match",sub:"Match number + pictures",gen:qMaMatch},
-    {id:"ma-build",icon:"🧱",title:"Order the Numbers",sub:"Drag 1, 2, 3 in order",gen:qMaBuild},
-    {id:"ma-trace",icon:"✏️",title:"Trace the Number",sub:"Draw with your finger",gen:qMaTrace}
+    {id:"ma-build",icon:"🧱",title:"Order the Numbers",sub:"Drag 1, 2, 3 in order",gen:qMaBuild}
   ]
 };
 
