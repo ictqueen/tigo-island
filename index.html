@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff8a00">
+<meta name="description" content="Tigo Island — a fun KG2 adventure for English, Bangla and Math. Play, learn, collect stickers!">
+<title>Tigo Island — KG2 English, Bangla & Math Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="leaf l1">🍃</span><span class="leaf l2">🌿</span><span class="leaf l3">🍃</span></div>
+
+<header class="topbar">
+  <button class="brand" id="brandBtn" aria-label="Go home">
+    <span class="brand-tiger" aria-hidden="true">🐯</span>
+    <span><strong>Tigo Island</strong><small>KG2 Adventure</small></span>
+  </button>
+  <div class="top-actions">
+    <div class="star-jar" title="Stars you earned"><span aria-hidden="true">⭐</span><b id="starCount">0</b></div>
+    <button class="round-btn" id="soundBtn" aria-label="Sound on or off">🔊</button>
+    <button class="round-btn parent-btn" id="parentBtn" aria-label="For parents">👨‍👩‍👧</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero card">
+      <div class="mascot-wrap" aria-hidden="true">
+        <svg class="tiger" viewBox="0 0 220 200" role="img" aria-label="Tigo the friendly Royal Bengal tiger cub">
+          <circle cx="55" cy="45" r="26" fill="#ff9f1c"/><circle cx="165" cy="45" r="26" fill="#ff9f1c"/>
+          <circle cx="55" cy="45" r="13" fill="#ffd6a5"/><circle cx="165" cy="45" r="13" fill="#ffd6a5"/>
+          <ellipse cx="110" cy="105" rx="82" ry="76" fill="#ffb703"/>
+          <ellipse cx="110" cy="132" rx="48" ry="38" fill="#fff3d6"/>
+          <path d="M110 30v22M82 36l8 20M138 36l-8 20M34 88l24 8M186 88l-24 8M40 126l22-4M180 126l-22-4" stroke="#7f4f24" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="78" cy="98" r="10" fill="#2b2118"/><circle cx="142" cy="98" r="10" fill="#2b2118"/>
+          <circle cx="81" cy="94" r="3.5" fill="#fff"/><circle cx="145" cy="94" r="3.5" fill="#fff"/>
+          <path d="M98 124h24l-12 13z" fill="#e76f51"/>
+          <path d="M110 137v10M110 147q-14 14-30 4M110 147q14 14 30 4" fill="none" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="52" cy="124" r="11" fill="#ffafcc" opacity=".75"/><circle cx="168" cy="124" r="11" fill="#ffafcc" opacity=".75"/>
+        </svg>
+        <div class="paw p1">🐾</div><div class="paw p2">🐾</div>
+      </div>
+      <div class="hero-text">
+        <p class="hello">Hello, little explorer! 👋</p>
+        <h1>I am <span>Tigo</span> 🐯</h1>
+        <p class="sub">Your Royal Bengal tiger friend. Let’s play, learn and collect stickers!</p>
+        <p class="sub bn">চলো খেলি, শিখি আর স্টিকার জিতি!</p>
+        <button class="big-btn mission-btn" id="missionBtn">▶️ Today’s Mission <small>3 games + treasure</small></button>
+      </div>
+    </div>
+
+    <h2 class="section-title">🗺️ Choose your island</h2>
+    <div class="islands">
+      <button class="island english" data-subject="english">
+        <span class="island-emoji">🌳</span>
+        <strong>Phonics Forest</strong>
+        <small>English • sounds &amp; words</small>
+        <span class="island-progress" id="prog-english"></span>
+      </button>
+      <button class="island bangla" data-subject="bangla">
+        <span class="island-emoji">🌊</span>
+        <strong>Bangla River</strong>
+        <small>বাংলা • বর্ণ ও শব্দ</small>
+        <span class="island-progress" id="prog-bangla"></span>
+      </button>
+      <button class="island math" data-subject="math">
+        <span class="island-emoji">⛰️</span>
+        <strong>Number Mountain</strong>
+        <small>Math • counting &amp; sums</small>
+        <span class="island-progress" id="prog-math"></span>
+      </button>
+    </div>
+
+    <div class="home-row">
+      <button class="wide-card treasure" id="treasureBtn"><span>💎</span><strong>Treasure Hunt</strong><small>8 fun questions • win a sticker</small></button>
+      <button class="wide-card album" id="albumBtn"><span>🎨</span><strong>My Stickers</strong><small id="albumCount">0 stickers collected</small></button>
+    </div>
+
+    <div class="garden card">
+      <div><strong>🌻 Tigo’s Garden</strong><p id="gardenText">Finish a game and a flower will grow here.</p></div>
+      <div class="flowers" id="flowers" aria-hidden="true">🌱</div>
+    </div>
+    <p class="foot-note">For KG2 • English, Bangla &amp; Math • No ads • Progress saved on this device</p>
+  </section>
+
+  <!-- SUBJECT -->
+  <section id="view-subject" class="view">
+    <button class="back-btn" data-go="home">⬅️ Map</button>
+    <div class="subject-head card" id="subjectHead"></div>
+    <h2 class="section-title">🐾 Pick a game</h2>
+    <div class="skill-list" id="skillList"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="view-game" class="view">
+    <div class="game-top">
+      <button class="back-btn" id="quitGame">⬅️ Map</button>
+      <div class="dots" id="dots" aria-label="Question progress"></div>
+      <button class="round-btn" id="hearBtn" aria-label="Hear again">🔊</button>
+    </div>
+    <div class="game-card card">
+      <div class="tigo-say"><span class="mini-tiger">🐯</span><p id="promptText"></p></div>
+      <div class="visual" id="visual"></div>
+      <div class="choices" id="choices"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="result card">
+      <div class="result-tiger" aria-hidden="true">🐯🎉</div>
+      <h2 id="resultTitle">Great job!</h2>
+      <p id="resultText"></p>
+      <div class="result-stars" id="resultStars" aria-hidden="true"></div>
+      <p class="choose-sticker">Choose your sticker:</p>
+      <div class="sticker-choices" id="stickerChoices"></div>
+      <div class="result-actions">
+        <button class="big-btn" id="playAgainBtn">🔁 Play again</button>
+        <button class="big-btn secondary" data-go="home">🗺️ Adventure Map</button>
+      </div>
+      <p class="show-parent" id="showParent"></p>
+    </div>
+  </section>
+
+  <!-- ALBUM -->
+  <section id="view-album" class="view">
+    <button class="back-btn" data-go="home">⬅️ Map</button>
+    <h2 class="section-title">🎨 My Sticker Album</h2>
+    <div class="album-grid card" id="albumGrid"></div>
+  </section>
+
+  <!-- PARENT -->
+  <section id="view-parent" class="view">
+    <button class="back-btn" data-go="home">⬅️ Map</button>
+    <h2 class="section-title">👨‍👩‍👧 For Parents <span class="bn">/ অভিভাবকদের জন্য</span></h2>
+    <div id="parentGate" class="card parent-card">
+      <p>To open the parent area, please answer:</p>
+      <p class="gate-q">What is <b>7 + 5</b>?</p>
+      <div class="gate-row"><input id="gateInput" inputmode="numeric" type="number" aria-label="Answer"><button class="big-btn small" id="gateBtn">Open</button></div>
+      <p class="feedback" id="gateMsg"></p>
+    </div>
+    <div id="parentDash" class="hidden">
+      <div class="card parent-card" id="dashSummary"></div>
+      <div class="card parent-card">
+        <h3>Try at home (5 minutes)</h3>
+        <ul>
+          <li>Ask your child to read 3 words from today’s game aloud.</li>
+          <li>Count 15 spoons together, then hide 4 — how many are left?</li>
+          <li>Find 5 things at home and say their first Bangla letter sound.</li>
+        </ul>
+        <div class="result-actions">
+          <button class="big-btn small secondary" id="exportBtn">⬇️ Export progress</button>
+          <button class="big-btn small danger" id="resetBtn">Reset progress</button>
+        </div>
+        <p class="foot-note">Prototype note: voice uses your device’s speech voice. Final version will use recorded teacher voice, especially for phonics and Bangla. No account, no ads, no data leaves this device.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="confetti" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
