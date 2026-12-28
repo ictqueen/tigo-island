@@ -31,9 +31,9 @@ const SHAPES = [{n:"circle",e:"⭕"},{n:"square",e:"🟦"},{n:"triangle",e:"🔺
 const STICKERS = ["🦁","🐘","🦋","🌈","🚀","🍦","🎈","🐢","🦉","🌻","🍓","⚽","🎨","🪁","🐬","🍰"];
 
 const SUBJECTS = {
-  english:{name:"Phonics Forest",emoji:"🌳",bn:"English",color:"linear-gradient(140deg,#38b000,#1b7a43)",desc:"Sounds, blending and sight words"},
-  bangla:{name:"Bangla River",emoji:"🌊",bn:"বাংলা",color:"linear-gradient(140deg,#00a6d6,#065a8a)",desc:"বর্ণ, শব্দ আর বাংলা সংখ্যা"},
-  math:{name:"Number Mountain",emoji:"⛰️",bn:"Math",color:"linear-gradient(140deg,#9b5de5,#5a2a9a)",desc:"Counting, numbers and fun sums"}
+  english:{name:"Phonics Forest",emoji:"🌳",img:"assets/island-english.jpg",bn:"English",color:"linear-gradient(140deg,#38b000,#1b7a43)",desc:"Sounds, blending and sight words"},
+  bangla:{name:"Bangla River",emoji:"🌊",img:"assets/island-bangla.jpg",bn:"বাংলা",color:"linear-gradient(140deg,#00a6d6,#065a8a)",desc:"বর্ণ, শব্দ আর বাংলা সংখ্যা"},
+  math:{name:"Number Mountain",emoji:"⛰️",img:"assets/island-math.jpg",bn:"Math",color:"linear-gradient(140deg,#9b5de5,#5a2a9a)",desc:"Counting, numbers and fun sums"}
 };
 const SKILLS = {
   english:[
@@ -221,7 +221,7 @@ function renderHome(){
 function openSubject(sub){
   const s=SUBJECTS[sub];
   $("#subjectHead").style.background=s.color;
-  $("#subjectHead").innerHTML=`<div class="big-emoji">${s.emoji}</div><h2>${s.name}</h2><p>${s.desc}</p>`;
+  $("#subjectHead").innerHTML=`<img class="subject-img" src="${s.img}" alt=""><h2>${s.name}</h2><p>${s.desc}</p>`;
   $("#skillList").innerHTML="";
   for(const skill of SKILLS[sub]){
     const b=document.createElement("button"); b.className="skill";

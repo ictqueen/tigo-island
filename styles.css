@@ -109,3 +109,27 @@ h1{font-size:clamp(38px,9vw,64px);line-height:1.02;margin:2px 0}h1 span{color:va
   .choices.two{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --- 3D character upgrade (2026-12-28) --- */
+.brand-tiger{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #ffb703;box-shadow:0 4px 12px rgba(90,50,0,.25)}
+.hero{padding:0;background:linear-gradient(150deg,#123c2b,#1b7a43 55%,#0b5e78);color:#fff;border:0}
+.mascot-wrap{width:100%;margin:0}
+.tiger-photo{width:100%;height:min(430px,62vh);object-fit:cover;object-position:50% 22%;display:block;animation:heroZoom 9s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-text{padding:6px 22px 26px}
+.hero .hello{color:#ffe29a}.hero h1 span{color:#ffb703}.hero .sub.bn{color:#d9f7c4}
+.island{padding:0 0 18px;overflow:hidden;grid-template-columns:1fr;text-align:left}
+.island-img{width:100%;height:190px;object-fit:cover;object-position:50% 38%;display:block;transition:transform .35s ease}
+.island:hover .island-img,.island:active .island-img{transform:scale(1.06)}
+.island strong,.island small,.island-progress{margin-left:20px;margin-right:20px}
+.island strong{margin-top:14px}
+.subject-head{padding:0 0 20px;overflow:hidden}
+.subject-img{width:100%;height:min(300px,44vh);object-fit:cover;object-position:50% 38%;display:block;margin-bottom:14px}
+.mini-tiger{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:3px solid #ffb703;flex:none;animation:bob 2.6s ease-in-out infinite}
+.result-tiger{width:170px;height:220px;object-fit:cover;object-position:50% 18%;border-radius:28px;border:4px solid #ffb703;box-shadow:var(--shadow)}
+@media(min-width:720px){
+  .hero{grid-template-columns:340px 1fr;text-align:left}
+  .tiger-photo{height:100%;min-height:430px}
+  .hero-text{padding:26px 30px 30px 6px}
+  .island{text-align:left;justify-items:stretch}
+}

@@ -16,7 +16,7 @@
 
 <header class="topbar">
   <button class="brand" id="brandBtn" aria-label="Go home">
-    <span class="brand-tiger" aria-hidden="true">🐯</span>
+    <img class="brand-tiger" src="assets/tigo-hero.jpg" alt="" aria-hidden="true">
     <span><strong>Tigo Island</strong><small>KG2 Adventure</small></span>
   </button>
   <div class="top-actions">
@@ -30,24 +30,10 @@
   <!-- HOME -->
   <section id="view-home" class="view active">
     <div class="hero card">
-      <div class="mascot-wrap" aria-hidden="true">
-        <svg class="tiger" viewBox="0 0 220 200" role="img" aria-label="Tigo the friendly Royal Bengal tiger cub">
-          <circle cx="55" cy="45" r="26" fill="#ff9f1c"/><circle cx="165" cy="45" r="26" fill="#ff9f1c"/>
-          <circle cx="55" cy="45" r="13" fill="#ffd6a5"/><circle cx="165" cy="45" r="13" fill="#ffd6a5"/>
-          <ellipse cx="110" cy="105" rx="82" ry="76" fill="#ffb703"/>
-          <ellipse cx="110" cy="132" rx="48" ry="38" fill="#fff3d6"/>
-          <path d="M110 30v22M82 36l8 20M138 36l-8 20M34 88l24 8M186 88l-24 8M40 126l22-4M180 126l-22-4" stroke="#7f4f24" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="78" cy="98" r="10" fill="#2b2118"/><circle cx="142" cy="98" r="10" fill="#2b2118"/>
-          <circle cx="81" cy="94" r="3.5" fill="#fff"/><circle cx="145" cy="94" r="3.5" fill="#fff"/>
-          <path d="M98 124h24l-12 13z" fill="#e76f51"/>
-          <path d="M110 137v10M110 147q-14 14-30 4M110 147q14 14 30 4" fill="none" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="52" cy="124" r="11" fill="#ffafcc" opacity=".75"/><circle cx="168" cy="124" r="11" fill="#ffafcc" opacity=".75"/>
-        </svg>
-        <div class="paw p1">🐾</div><div class="paw p2">🐾</div>
-      </div>
+      <div class="mascot-wrap"><img class="tiger-photo" src="assets/tigo-hero.jpg" alt="Tigo, a lively 3D Royal Bengal tiger cub waving hello"></div>
       <div class="hero-text">
         <p class="hello">Hello, little explorer! 👋</p>
-        <h1>I am <span>Tigo</span> 🐯</h1>
+        <h1>I am <span>Tigo</span></h1>
         <p class="sub">Your Royal Bengal tiger friend. Let’s play, learn and collect stickers!</p>
         <p class="sub bn">চলো খেলি, শিখি আর স্টিকার জিতি!</p>
         <button class="big-btn mission-btn" id="missionBtn">▶️ Today’s Mission <small>3 games + treasure</small></button>
@@ -57,19 +43,19 @@
     <h2 class="section-title">🗺️ Choose your island</h2>
     <div class="islands">
       <button class="island english" data-subject="english">
-        <span class="island-emoji">🌳</span>
+        <img class="island-img" src="assets/island-english.jpg" alt="A 3D baby owl with a storybook in Phonics Forest">
         <strong>Phonics Forest</strong>
         <small>English • sounds &amp; words</small>
         <span class="island-progress" id="prog-english"></span>
       </button>
       <button class="island bangla" data-subject="bangla">
-        <span class="island-emoji">🌊</span>
+        <img class="island-img" src="assets/island-bangla.jpg" alt="A 3D baby river dolphin leaping beside a boat on Bangla River">
         <strong>Bangla River</strong>
         <small>বাংলা • বর্ণ ও শব্দ</small>
         <span class="island-progress" id="prog-bangla"></span>
       </button>
       <button class="island math" data-subject="math">
-        <span class="island-emoji">⛰️</span>
+        <img class="island-img" src="assets/island-math.jpg" alt="A 3D baby elephant with an abacus on Number Mountain">
         <strong>Number Mountain</strong>
         <small>Math • counting &amp; sums</small>
         <span class="island-progress" id="prog-math"></span>
@@ -104,7 +90,7 @@
       <button class="round-btn" id="hearBtn" aria-label="Hear again">🔊</button>
     </div>
     <div class="game-card card">
-      <div class="tigo-say"><span class="mini-tiger">🐯</span><p id="promptText"></p></div>
+      <div class="tigo-say"><img class="mini-tiger" src="assets/tigo-hero.jpg" alt="" aria-hidden="true"><p id="promptText"></p></div>
       <div class="visual" id="visual"></div>
       <div class="choices" id="choices"></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
@@ -114,7 +100,7 @@
   <!-- RESULT -->
   <section id="view-result" class="view">
     <div class="result card">
-      <div class="result-tiger" aria-hidden="true">🐯🎉</div>
+      <img class="result-tiger" src="assets/tigo-hero.jpg" alt="Tigo celebrating with you">
       <h2 id="resultTitle">Great job!</h2>
       <p id="resultText"></p>
       <div class="result-stars" id="resultStars" aria-hidden="true"></div>
