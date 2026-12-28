@@ -418,5 +418,9 @@ $("#resetBtn").addEventListener("click",()=>{
 
 renderHome();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(reloaded) return; reloaded=true; location.reload();
+  });
+  navigator.serviceWorker.register("sw.js").then((r)=>r.update()).catch(()=>{});
 }
