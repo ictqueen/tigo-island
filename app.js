@@ -191,9 +191,50 @@ function beep(ok){
   }catch(e){}
 }
 
-/* ---------- navigation ---------- */
-function show(view){ $$(".view").forEach((v)=>v.classList.toggle("active",v.id==="view-"+view));
-  window.scrollTo({top:0,behavior:"smooth"}); if(view==="home") renderHome(); }
+/* ---------- navigation (browser-back stays inside Tigo Island) ---------- */
+let currentView="home", currentSubject=null, lastHomeBack=0;
+function show(view,opts={}){
+  const prev=currentView; currentView=view;
+  $$(".view").forEach((v)=>v.classList.toggle("active",v.id==="view-"+view));
+  window.scrollTo({top:0,behavior:"smooth"}); if(view==="home") renderHome();
+  const entry={tigo:true,view,subject:currentSubject};
+  const hash=view==="subject"&&currentSubject?"#"+currentSubject:"#"+view;
+  if(typeof history!=="undefined"){
+    if(opts.replace) history.replaceState(entry,"",hash);
+    else if(opts.push!==false && view!==prev) history.pushState(entry,"",hash);
+  }
+}
+function toast(msg){
+  let t=$("#tigoToast");
+  if(!t){ t=document.createElement("div"); t.id="tigoToast"; t.className="tigo-toast"; document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toast.timer); toast.timer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+/* Seed a guard entry so the first Back on the home screen stays in the app
+   instead of leaving to whatever page was open before (e.g. ICT Queen). */
+if(typeof history!=="undefined"&&typeof window!=="undefined"){
+history.replaceState({tigo:true,view:"home",subject:null,root:true},"","#home");
+history.pushState({tigo:true,view:"home",subject:null,guard:true},"","#home");
+window.addEventListener("popstate",(e)=>{
+  const st=e.state;
+  if(!st||!st.tigo) return;
+  if(st.root){
+    const now=Date.now();
+    if(now-lastHomeBack<2500){ history.back(); return; } /* double-back exits */
+    lastHomeBack=now;
+    history.pushState({tigo:true,view:"home",subject:null,guard:true},"","#home");
+    show("home",{push:false});
+    toast("🐯 Tumi Tigo Island-ei acho! Ber hote abar back dao.");
+    return;
+  }
+  if(st.view==="subject"&&st.subject){ openSubject(st.subject,true); return; }
+  if(st.view==="game"||st.view==="result"){ session=null; show("home",{push:false}); return; }
+  if(st.view==="album") renderAlbum();
+  session=null;
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  show(st.view,{push:false});
+});
+}
 $$("[data-go]").forEach((b)=>b.addEventListener("click",()=>show(b.dataset.go)));
 $("#brandBtn").addEventListener("click",()=>show("home"));
 $("#soundBtn").addEventListener("click",()=>{ state.sound=!state.sound; save();
@@ -218,7 +259,7 @@ function renderHome(){
     ? `You grew ${state.flowers} flower${state.flowers===1?"":"s"} by learning. Keep going!`
     : "Finish a game and a flower will grow here.";
 }
-function openSubject(sub){
+function openSubject(sub,fromHistory){ currentSubject=sub;
   const s=SUBJECTS[sub];
   $("#subjectHead").style.background=s.color;
   $("#subjectHead").innerHTML=`<img class="subject-img" src="${s.img}" alt=""><h2>${s.name}</h2><p>${s.desc}</p>`;
@@ -229,8 +270,8 @@ function openSubject(sub){
     b.addEventListener("click",()=>startGame([{subject:sub,skill}],5,skill.title));
     $("#skillList").appendChild(b);
   }
-  speak(sub==="bangla"?"বাংলা নদীতে স্বাগতম!":`${s.name}! Pick a game.`, sub==="bangla"?"bn":"en");
-  show("subject");
+  if(!fromHistory) speak(sub==="bangla"?"বাংলা নদীতে স্বাগতম!":`${s.name}! Pick a game.`, sub==="bangla"?"bn":"en");
+  show("subject",{push:!fromHistory});
 }
 
 /* ---------- game engine ---------- */
@@ -332,7 +373,7 @@ function finishGame(){
   const plan=session.plan,count=session.count,title=session.title,isQuest=session.isQuest;
   $("#playAgainBtn").onclick=()=>startGame(plan,count,title,isQuest);
   session=null;
-  show("result"); confetti();
+  show("result",{replace:true}); confetti();
   speak("Great job! Choose your sticker.","en");
 }
 function confetti(){

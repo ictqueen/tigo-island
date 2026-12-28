@@ -133,3 +133,5 @@ h1{font-size:clamp(38px,9vw,64px);line-height:1.02;margin:2px 0}h1 span{color:va
   .hero-text{padding:26px 30px 30px 6px}
   .island{text-align:left;justify-items:stretch}
 }
+.tigo-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#123c2b;color:#fff;font-weight:800;font-size:17px;padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);z-index:50;opacity:0;transition:all .3s ease;max-width:92vw;text-align:center}
+.tigo-toast.show{transform:translate(-50%,0);opacity:1}
