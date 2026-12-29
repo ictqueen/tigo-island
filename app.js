@@ -82,8 +82,7 @@ const SKILLS = {
     {id:"bn-words",icon:"🐟",title:"ছবি ও শব্দ",sub:"মাছ, ফুল, আম, কলম",gen:qBnWord},
     {id:"bn-numbers",icon:"১২",title:"বাংলা সংখ্যা",sub:"১ থেকে ২০ পর্যন্ত গুনি",gen:qBnNumber},
     {id:"bn-match",icon:"🃏",title:"মিল খুঁজি",sub:"বর্ণ আর ছবি মেলাও",gen:qBnMatch},
-    {id:"bn-build",icon:"🧱",title:"সংখ্যা সাজাই",sub:"১ ২ ৩ ক্রমে সাজাও",gen:qBnBuild},
-    {id:"bn-trace",icon:"✏️",title:"বর্ণ আঁকি",sub:"আঙুল দিয়ে বর্ণ লেখা অনুশীলন",gen:qBnTrace}
+    {id:"bn-build",icon:"🧱",title:"সংখ্যা সাজাই",sub:"১ ২ ৩ ক্রমে সাজাও",gen:qBnBuild}
   ],
   math:[
     {id:"ma-count",icon:"🍎",title:"Count with Tigo",sub:"Tap how many you see",gen:qCount},
