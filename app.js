@@ -358,6 +358,10 @@ function openSubject(sub,fromHistory){ currentSubject=sub;
     lb.innerHTML=`<span class="ic">📚</span><span><strong>সব বর্ণ একসাথে শিখি</strong><small>স্বরবর্ণ + ব্যঞ্জনবর্ণ — সব বর্ণ এক জায়গায়, চাপ দিলেই শুনবে</small></span><span class="play">▶️</span>`;
     lb.addEventListener("click",openLearn);
     $("#skillList").appendChild(lb);
+    const wb=document.createElement("button"); wb.className="skill learn-entry";
+    wb.innerHTML=`<span class="ic">🖊️</span><span><strong>হোয়াইটবোর্ড — বর্ণ লেখো</strong><small>আঙুল দিয়ে বর্ণ লেখা অনুশীলন, রঙ আর রাবারসহ</small></span><span class="play">▶️</span>`;
+    wb.addEventListener("click",openBoard);
+    $("#skillList").appendChild(wb);
   }
   for(const skill of SKILLS[sub]){
     const b=document.createElement("button"); b.className="skill";
@@ -802,6 +806,68 @@ $("#resetBtn").addEventListener("click",()=>{
 });
 
 $("#learnBack").addEventListener("click",()=>openSubject("bangla"));
+/* ---------- whiteboard ---------- */
+let board={color:"#123",size:10,erasing:false,drawing:false,last:null,history:[]};
+function openBoard(){
+  show("board");
+  const letters=["","অ","আ","ই","ঈ","উ","ঊ","ঋ","এ","ঐ","ও","ঔ",
+    ...BANJAN.map((x)=>x[0]),...BANJAN_EXTRA.map((x)=>x[0])];
+  const wrap=$("#boardLetters"); wrap.innerHTML="";
+  letters.forEach((l)=>{
+    const b=document.createElement("button"); b.className="board-letter"+(l===""?" active":"");
+    b.textContent=l===""?"খালি বোর্ড":l;
+    b.addEventListener("click",()=>{
+      wrap.querySelectorAll(".board-letter").forEach((x)=>x.classList.remove("active"));
+      b.classList.add("active");
+      $("#boardGuide").textContent=l;
+      if(l) speak(l,"bn",[]);
+    });
+    wrap.appendChild(b);
+  });
+  requestAnimationFrame(sizeBoard);
+}
+function sizeBoard(){
+  const c=$("#boardCanvas"),w=c.parentElement;
+  const old=c.width?c.toDataURL():null;
+  c.width=w.clientWidth; c.height=Math.max(420,Math.min(640,window.innerHeight-320));
+  const ctx=c.getContext("2d"); ctx.lineCap="round"; ctx.lineJoin="round";
+  if(old){ const img=new Image(); img.onload=()=>ctx.drawImage(img,0,0); img.src=old; }
+}
+function boardPos(e){ const r=$("#boardCanvas").getBoundingClientRect();
+  return {x:(e.clientX-r.left)*($("#boardCanvas").width/r.width),y:(e.clientY-r.top)*($("#boardCanvas").height/r.height)}; }
+function boardStart(e){ e.preventDefault(); const c=$("#boardCanvas");
+  board.history.push(c.toDataURL()); if(board.history.length>20)board.history.shift();
+  board.drawing=true; board.last=boardPos(e); boardMove(e); }
+function boardMove(e){ if(!board.drawing)return; e.preventDefault();
+  const c=$("#boardCanvas"),ctx=c.getContext("2d"),p=boardPos(e);
+  ctx.globalCompositeOperation=board.erasing?"destination-out":"source-over";
+  ctx.strokeStyle=board.color; ctx.lineWidth=board.erasing?board.size*3:board.size;
+  ctx.beginPath(); ctx.moveTo(board.last.x,board.last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+  board.last=p; }
+function boardEnd(){ board.drawing=false; }
+
+$("#boardBack").addEventListener("click",()=>openSubject("bangla"));
+(function(){ const c=$("#boardCanvas");
+  c.addEventListener("pointerdown",boardStart);
+  c.addEventListener("pointermove",boardMove);
+  c.addEventListener("pointerup",boardEnd);
+  c.addEventListener("pointerleave",boardEnd);
+  document.querySelectorAll(".color-btn").forEach((b)=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".color-btn").forEach((x)=>x.classList.remove("active"));
+    b.classList.add("active"); board.color=b.dataset.color; board.erasing=false;
+    $("#eraserBtn").classList.remove("active"); }));
+  document.querySelectorAll(".size-btn").forEach((b)=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".size-btn").forEach((x)=>x.classList.remove("active"));
+    b.classList.add("active"); board.size=+b.dataset.size; }));
+  $("#eraserBtn").addEventListener("click",()=>{ board.erasing=!board.erasing;
+    $("#eraserBtn").classList.toggle("active",board.erasing); });
+  $("#clearBtn").addEventListener("click",()=>{ const cv=$("#boardCanvas");
+    board.history.push(cv.toDataURL());
+    cv.getContext("2d").clearRect(0,0,cv.width,cv.height); });
+  $("#undoBtn").addEventListener("click",()=>{ const prev=board.history.pop(); if(!prev)return;
+    const cv=$("#boardCanvas"),ctx=cv.getContext("2d"),img=new Image();
+    img.onload=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0);}; img.src=prev; });
+})();
 renderHome();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   let reloaded=false;

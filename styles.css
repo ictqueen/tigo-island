@@ -313,3 +313,20 @@ main{max-width:none;width:100%;padding:0 0 40px}
 .lc-emoji{font-size:30px}
 .lc-word{font-size:19px;font-weight:800}
 .learn-entry{border-color:#00a6d6;background:linear-gradient(135deg,#e6f7ff,#fff3bf)}
+
+/* --- whiteboard --- */
+#view-board{padding:20px 3vw 40px}
+.board-tools{padding:14px 16px;margin-bottom:14px}
+.board-letters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.board-letter{font:inherit;font-size:24px;font-weight:800;min-width:52px;padding:6px 10px;border-radius:14px;border:3px solid #bfe3f5;background:#fff;cursor:pointer;color:#065a8a}
+.board-letter.active{background:#ffe29a;border-color:#ff8a00}
+.board-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.board-label{font-weight:800;font-size:18px}
+.color-btn{width:44px;height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #ccc;cursor:pointer}
+.color-btn.active{box-shadow:0 0 0 4px #ff8a00;transform:scale(1.12)}
+.size-btn,.tool-btn{font:inherit;font-weight:800;font-size:17px;padding:10px 16px;border-radius:14px;border:3px solid #bfe3f5;background:#fff;cursor:pointer;color:var(--ink)}
+.size-btn.active,.tool-btn.active{background:#ffe29a;border-color:#ff8a00}
+.tool-btn.danger{border-color:#f5b5b5;color:#c62828}
+.board-wrap{position:relative;overflow:hidden;background:#fff}
+.board-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(46vh,420px);font-weight:800;color:rgba(6,90,138,.13);pointer-events:none;line-height:1}
+#boardCanvas{display:block;width:100%;touch-action:none;cursor:crosshair;position:relative}

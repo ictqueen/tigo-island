@@ -8,7 +8,7 @@
 <title>Tigo Island — KG2 English, Bangla & Math Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -83,6 +83,35 @@
     <div class="letter-grid" id="swaraGrid"></div>
     <h3 class="learn-head">ব্যঞ্জনবর্ণ</h3>
     <div class="letter-grid" id="banjanGrid"></div>
+  </section>
+
+  <!-- WHITEBOARD -->
+  <section id="view-board" class="view">
+    <button class="back-btn" id="boardBack">⬅️ বাংলা নদী</button>
+    <h2 class="section-title">🖊️ হোয়াইটবোর্ড — বর্ণ লেখো</h2>
+    <div class="board-tools card">
+      <div class="board-letters" id="boardLetters"></div>
+      <div class="board-row">
+        <span class="board-label">রঙ:</span>
+        <button class="color-btn active" data-color="#123" style="background:#123" aria-label="কালো"></button>
+        <button class="color-btn" data-color="#e53935" style="background:#e53935" aria-label="লাল"></button>
+        <button class="color-btn" data-color="#1e88e5" style="background:#1e88e5" aria-label="নীল"></button>
+        <button class="color-btn" data-color="#43a047" style="background:#43a047" aria-label="সবুজ"></button>
+        <button class="color-btn" data-color="#fb8c00" style="background:#fb8c00" aria-label="কমলা"></button>
+        <button class="color-btn" data-color="#8e24aa" style="background:#8e24aa" aria-label="বেগুনি"></button>
+        <span class="board-label">কলম:</span>
+        <button class="size-btn" data-size="5">সরু</button>
+        <button class="size-btn active" data-size="10">মাঝারি</button>
+        <button class="size-btn" data-size="18">মোটা</button>
+        <button class="tool-btn" id="eraserBtn">🧽 রাবার</button>
+        <button class="tool-btn" id="undoBtn">↩️ ফিরিয়ে নাও</button>
+        <button class="tool-btn danger" id="clearBtn">🗑️ সব মুছো</button>
+      </div>
+    </div>
+    <div class="board-wrap card">
+      <div class="board-guide" id="boardGuide"></div>
+      <canvas id="boardCanvas"></canvas>
+    </div>
   </section>
 
   <!-- GAME -->
@@ -164,6 +193,6 @@
 </main>
 
 <div id="confetti" aria-hidden="true"></div>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
