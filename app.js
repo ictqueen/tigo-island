@@ -809,7 +809,20 @@ $("#learnBack").addEventListener("click",()=>openSubject("bangla"));
 let board={color:"#123",size:10,erasing:false,drawing:false,last:null,history:[],strokes:0,idleTimer:null,written:[]};
 function openBoard(){
   show("board");
-  $("#boardGuide").textContent="";
+  const letters=["","অ","আ","ই","ঈ","উ","ঊ","ঋ","এ","ঐ","ও","ঔ",
+    ...BANJAN.map((x)=>x[0]),...BANJAN_EXTRA.map((x)=>x[0])];
+  const wrap=$("#boardLetters"); wrap.innerHTML="";
+  letters.forEach((l)=>{
+    const b=document.createElement("button"); b.className="board-letter"+(l===""?" active":"");
+    b.textContent=l===""?"খালি বোর্ড":l;
+    b.addEventListener("click",()=>{
+      wrap.querySelectorAll(".board-letter").forEach((x)=>x.classList.remove("active"));
+      b.classList.add("active");
+      $("#boardGuide").textContent=l;
+      if(l) speak(l,"bn",[]);
+    });
+    wrap.appendChild(b);
+  });
   requestAnimationFrame(sizeBoard);
 }
 function sizeBoard(){
@@ -831,10 +844,7 @@ function boardMove(e){ if(!board.drawing)return; e.preventDefault();
   ctx.strokeStyle=board.color; ctx.lineWidth=board.erasing?board.size*3:board.size;
   ctx.beginPath(); ctx.moveTo(board.last.x,board.last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
   board.last=p; }
-function boardEnd(){ board.drawing=false;
-  clearTimeout(board.idleTimer);
-  if(board.strokes>0) board.idleTimer=setTimeout(convertLetter,3500);
-}
+function boardEnd(){ board.drawing=false; }
 const BOARD_LETTERS=["অ","আ","ই","ঈ","উ","ঊ","ঋ","এ","ঐ","ও","ঔ",
   "ক","খ","গ","ঘ","ঙ","চ","ছ","জ","ঝ","ঞ","ট","ঠ","ড","ঢ","ণ","ত","থ","দ","ধ","ন",
   "প","ফ","ব","ভ","ম","য","র","ল","শ","ষ","স","হ","ড়","ঢ়","য়","ৎ","ং","ঃ","ঁ"];

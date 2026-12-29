@@ -8,7 +8,7 @@
 <title>Tigo Island — KG2 English, Bangla & Math Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -90,7 +90,7 @@
     <button class="back-btn" id="boardBack">⬅️ বাংলা নদী</button>
     <h2 class="section-title">🖊️ হোয়াইটবোর্ড — বর্ণ লেখো</h2>
     <div class="board-tools card">
-      <div class="board-strip" id="boardStrip"><span class="strip-empty">এখানে তোমার লেখা বর্ণগুলো সাজবে…</span></div>
+      <div class="board-letters" id="boardLetters"></div>
       <div class="board-row">
         <span class="board-label">রঙ:</span>
         <button class="color-btn active" data-color="#123" style="background:#123" aria-label="কালো"></button>
@@ -106,7 +106,6 @@
         <button class="tool-btn" id="eraserBtn">🧽 রাবার</button>
         <button class="tool-btn" id="undoBtn">↩️ ফিরিয়ে নাও</button>
         <button class="tool-btn danger" id="clearBtn">🗑️ সব মুছো</button>
-        <button class="tool-btn done-btn" id="doneBtn">✅ হয়ে গেছে, পরের বর্ণ</button>
       </div>
     </div>
     <div class="board-wrap card">
@@ -194,6 +193,6 @@
 </main>
 
 <div id="confetti" aria-hidden="true"></div>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
