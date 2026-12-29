@@ -807,23 +807,10 @@ $("#resetBtn").addEventListener("click",()=>{
 
 $("#learnBack").addEventListener("click",()=>openSubject("bangla"));
 /* ---------- whiteboard ---------- */
-let board={color:"#123",size:10,erasing:false,drawing:false,last:null,history:[]};
+let board={color:"#123",size:10,erasing:false,drawing:false,last:null,history:[],strokes:0,idleTimer:null,written:[]};
 function openBoard(){
   show("board");
-  const letters=["","অ","আ","ই","ঈ","উ","ঊ","ঋ","এ","ঐ","ও","ঔ",
-    ...BANJAN.map((x)=>x[0]),...BANJAN_EXTRA.map((x)=>x[0])];
-  const wrap=$("#boardLetters"); wrap.innerHTML="";
-  letters.forEach((l)=>{
-    const b=document.createElement("button"); b.className="board-letter"+(l===""?" active":"");
-    b.textContent=l===""?"খালি বোর্ড":l;
-    b.addEventListener("click",()=>{
-      wrap.querySelectorAll(".board-letter").forEach((x)=>x.classList.remove("active"));
-      b.classList.add("active");
-      $("#boardGuide").textContent=l;
-      if(l) speak(l,"bn",[]);
-    });
-    wrap.appendChild(b);
-  });
+  $("#boardGuide").textContent="";
   requestAnimationFrame(sizeBoard);
 }
 function sizeBoard(){
@@ -836,6 +823,7 @@ function sizeBoard(){
 function boardPos(e){ const r=$("#boardCanvas").getBoundingClientRect();
   return {x:(e.clientX-r.left)*($("#boardCanvas").width/r.width),y:(e.clientY-r.top)*($("#boardCanvas").height/r.height)}; }
 function boardStart(e){ e.preventDefault(); const c=$("#boardCanvas");
+  clearTimeout(board.idleTimer); if(!board.erasing)board.strokes++;
   board.history.push(c.toDataURL()); if(board.history.length>20)board.history.shift();
   board.drawing=true; board.last=boardPos(e); boardMove(e); }
 function boardMove(e){ if(!board.drawing)return; e.preventDefault();
@@ -844,7 +832,75 @@ function boardMove(e){ if(!board.drawing)return; e.preventDefault();
   ctx.strokeStyle=board.color; ctx.lineWidth=board.erasing?board.size*3:board.size;
   ctx.beginPath(); ctx.moveTo(board.last.x,board.last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
   board.last=p; }
-function boardEnd(){ board.drawing=false; }
+function boardEnd(){ board.drawing=false;
+  clearTimeout(board.idleTimer);
+  if(board.strokes>0) board.idleTimer=setTimeout(convertLetter,3500);
+}
+const BOARD_LETTERS=["অ","আ","ই","ঈ","উ","ঊ","ঋ","এ","ঐ","ও","ঔ",
+  "ক","খ","গ","ঘ","ঙ","চ","ছ","জ","ঝ","ঞ","ট","ঠ","ড","ঢ","ণ","ত","থ","দ","ধ","ন",
+  "প","ফ","ব","ভ","ম","য","র","ল","শ","ষ","স","হ","ড়","ঢ়","য়","ৎ","ং","ঃ","ঁ"];
+function maskOf(drawFn,w,h){
+  const c=document.createElement("canvas"); c.width=w; c.height=h;
+  const ctx=c.getContext("2d"); drawFn(ctx,w,h);
+  const d=ctx.getImageData(0,0,w,h).data, pts=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++) if(d[(y*w+x)*4+3]>40) pts.push([x,y]);
+  return pts;
+}
+function normalizeMask(pts,N){
+  if(!pts.length)return null;
+  let minX=1e9,minY=1e9,maxX=-1,maxY=-1;
+  pts.forEach(([x,y])=>{minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);});
+  const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY),s=(N-8)/Math.max(bw,bh);
+  const grid=new Set();
+  pts.forEach(([x,y])=>{grid.add(Math.round(4+(x-minX)*s)+","+Math.round(4+(y-minY)*s));});
+  return grid;
+}
+function dilate(grid){ const out=new Set();
+  grid.forEach((k)=>{const [x,y]=k.split(",").map(Number);
+    for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++)out.add((x+dx)+","+(y+dy));});
+  return out; }
+let letterTemplates=null;
+function buildTemplates(){
+  letterTemplates=BOARD_LETTERS.map((l)=>{
+    const pts=maskOf((ctx,w,h)=>{ctx.font="800 180px 'Baloo Da 2',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(l,w/2,h/2);},260,260);
+    return {l,grid:normalizeMask(pts,64)};
+  });
+}
+function recognizeLetter(){
+  const c=$("#boardCanvas");
+  const pts=maskOf((ctx,w,h)=>ctx.drawImage(c,0,0),c.width,c.height);
+  const mine=normalizeMask(pts,64); if(!mine||mine.size<12)return null;
+  if(!letterTemplates)buildTemplates();
+  const mineD=dilate(mine); let best=null;
+  for(const t of letterTemplates){
+    if(!t.grid)continue;
+    const tD=dilate(t.grid); let hit=0,prec=0;
+    t.grid.forEach((k)=>{if(mineD.has(k))hit++;});
+    mine.forEach((k)=>{if(tD.has(k))prec++;});
+    const cov=hit/t.grid.size, pr=prec/mine.size;
+    const f1=(cov+pr)?2*cov*pr/(cov+pr):0;
+    if(!best||f1>best.f1)best={l:t.l,f1};
+  }
+  return best;
+}
+function convertLetter(){
+  if(board.strokes===0)return;
+  const res=recognizeLetter();
+  const c=$("#boardCanvas"),ctx=c.getContext("2d");
+  board.strokes=0; board.history=[];
+  ctx.clearRect(0,0,c.width,c.height);
+  if(!res)return;
+  board.written.push(res.l);
+  const strip=$("#boardStrip");
+  strip.innerHTML="";
+  board.written.forEach((l)=>{
+    const s=document.createElement("button"); s.className="strip-letter"; s.textContent=l;
+    s.addEventListener("click",()=>speak(l,"bn",[]));
+    strip.appendChild(s);
+  });
+  speak(res.l,"bn",[]);
+}
 
 $("#boardBack").addEventListener("click",()=>openSubject("bangla"));
 (function(){ const c=$("#boardCanvas");
@@ -864,6 +920,7 @@ $("#boardBack").addEventListener("click",()=>openSubject("bangla"));
   $("#clearBtn").addEventListener("click",()=>{ const cv=$("#boardCanvas");
     board.history.push(cv.toDataURL());
     cv.getContext("2d").clearRect(0,0,cv.width,cv.height); });
+  $("#doneBtn").addEventListener("click",()=>{clearTimeout(board.idleTimer);convertLetter();});
   $("#undoBtn").addEventListener("click",()=>{ const prev=board.history.pop(); if(!prev)return;
     const cv=$("#boardCanvas"),ctx=cv.getContext("2d"),img=new Image();
     img.onload=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0);}; img.src=prev; });

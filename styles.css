@@ -330,3 +330,7 @@ main{max-width:none;width:100%;padding:0 0 40px}
 .board-wrap{position:relative;overflow:hidden;background:#fff}
 .board-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(46vh,420px);font-weight:800;color:rgba(6,90,138,.13);pointer-events:none;line-height:1}
 #boardCanvas{display:block;width:100%;touch-action:none;cursor:crosshair;position:relative}
+.board-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:76px;background:linear-gradient(135deg,#e6f7ff,#fff3bf);border:3px dashed #00a6d6;border-radius:18px;padding:10px 14px;margin-bottom:12px}
+.strip-empty{font-size:19px;font-weight:800;color:#557}
+.strip-letter{font:inherit;font-size:52px;font-weight:800;line-height:1.1;color:#065a8a;background:#fff;border:3px solid #bfe3f5;border-radius:16px;padding:2px 14px;cursor:pointer}
+.done-btn{background:linear-gradient(135deg,#2e9e5b,#57c785);color:#fff;border-color:#2e9e5b;font-size:19px}
